@@ -67,7 +67,7 @@ _QUALIA_LABELS: dict[TrifectaFrame, list[tuple[str, str]]] = {
         ("INGESTION_Context", "INGESTION_Context"),
         ("INGESTION_Ingestor", "INGESTION_Ingestor"),
         ("INGESTION_Manner", "INGESTION_Manner"),
-        ("INGESTION_Food_Patient", "INGR_Food_Product"),
+        ("INGESTION_Food_Patient", "INGESTION_Food_Ingestible"),
         ("INGESTION_Purpose", "INGESTION_Purpose"),
     ],
 }

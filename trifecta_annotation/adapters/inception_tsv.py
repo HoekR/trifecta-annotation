@@ -31,7 +31,8 @@ _UNESCAPE = str.maketrans({"\\": ""})
 _FRAME_LU_MARKERS: list[tuple[TrifectaFrame, tuple[str, ...]]] = [
     (TrifectaFrame.COOKING_CREATION, ("COOKING_CREATION_LU",)),
     (TrifectaFrame.CURE, ("CURE_LU",)),
-    (TrifectaFrame.INGESTION, ("INGESTION_LU", "INGR_Material_LU")),
+    # INGR_* is the Ingredients frame ("food is composed of"), not eating: never a frame trigger here.
+    (TrifectaFrame.INGESTION, ("INGESTION_LU",)),
     (TrifectaFrame.PRESERVING, ("PR_LU",)),
 ]
 
@@ -48,19 +49,16 @@ _STEP_C_FIELDS: dict[TrifectaFrame, dict[str, str]] = {
         "COOKING_CREATION_Process": "COOKING_CREATION_Process",
         "COOKING_CREATION_Food_Product": "COOKING_CREATION_Food_Product",
         "COOKING_CREATION_Food_Material": "COOKING_CREATION_Food_Material",
-        "COOKING_CREATION_Cook": "COOKING_CREATION_Method",
     },
     TrifectaFrame.CURE: {
         "CURE_Affliction": "CURE_Affliction",
         "CURE_Food_Treatment": "CURE_Food_Treatment",
-        "CURE_Patient": "CURE_Food_Treatment",
         "CURE_Healer": "CURE_Healer",
     },
     TrifectaFrame.INGESTION: {
         "INGESTION_Context": "INGESTION_Context",
         "INGESTION_Ingestor": "INGESTION_Ingestor",
         "INGESTION_Manner": "INGESTION_Manner",
-        "INGR_Food_Product": "INGESTION_Food_Patient",
         "INGESTION_Food_Ingestible": "INGESTION_Food_Patient",
         "INGESTION_Food_Patient": "INGESTION_Food_Patient",
         "INGESTION_Purpose": "INGESTION_Purpose",
@@ -69,7 +67,6 @@ _STEP_C_FIELDS: dict[TrifectaFrame, dict[str, str]] = {
         "PR_Technique": "PR_Technique",
         "PR_Medium": "PR_Medium",
         "PR_Food_Patient": "PR_Food_Patient",
-        "PR_Agent": "PR_Medium",
     },
 }
 
@@ -249,17 +246,25 @@ def parse_webanno_tsv(path: str | Path) -> list[AnnotatedSentence]:
     """Parse a WebAnno TSV 3.3 file into annotated sentences."""
     sentences: list[AnnotatedSentence] = []
     current: AnnotatedSentence | None = None
+    # WebAnno writes a sentence that spans several lines as consecutive #Text= lines. Join them (fix 4 Dec 2026:
+    # before, each line started a new sentence, so tokens got only the last line as context). sentence_id keeps
+    # the old count of #Text= lines, so existing record_ids (…__s<id>__…) stay valid.
+    text_lines = 0
 
     for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if not line:
             continue
         if line.startswith("#Text="):
+            text_lines += 1
+            text = line[len("#Text=") :].removesuffix("\\r")  # WebAnno escapes CR as a literal \r
+            if current is not None and not current.tokens:
+                current.text = f"{current.text}\n{text}"
+                current.sentence_id = text_lines
+                continue
             if current is not None:
                 sentences.append(current)
-            text = line[len("#Text=") :]
-            sent_id = len(sentences) + 1
-            current = AnnotatedSentence(sentence_id=sent_id, text=text)
+            current = AnnotatedSentence(sentence_id=text_lines, text=text)
             continue
         if line.startswith("#") or current is None:
             continue

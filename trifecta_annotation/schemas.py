@@ -156,7 +156,7 @@ class IngestionQualia(BaseModel):
     )
     INGESTION_Food_Patient: str = Field(
         default="",
-        validation_alias=AliasChoices("INGESTION_Food_Patient", "food_patient", "target_food", "INGR_Food_Product"),
+        validation_alias=AliasChoices("INGESTION_Food_Patient", "food_patient", "target_food", "INGESTION_Food_Ingestible"),
         description="Specific dish, beverage, tobacco, or food entity consumed (e.g. glas wijn, pijp tabak, soep, brood).",
     )
     INGESTION_Purpose: str = Field(

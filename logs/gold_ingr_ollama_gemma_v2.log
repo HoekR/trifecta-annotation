@@ -1,0 +1,16 @@
+/Users/rikhoekstra/develop/trifecta-annotation/data_io/manifest.py:168: UserWarning: 'trifecta_gold_csv' has changed since its mirror ('trifecta_gold_csv_mirror') was last synced (live md5 bf15ada344 != mirror md5 3c7d3cdadd). Re-sync the mirror (e.g. `python -m data_io sync-mirrors`), and check whether anything built from the old version needs to know.
+  self._maybe_warn_stale(logical_name)
+  25/130 rows, 2.9 s/row
+  50/130 rows, 2.5 s/row
+  75/130 rows, 2.1 s/row
+Max retries exceeded. Total attempts: 4, Last error: 1 validation error for Label
+roles.INGESTION
+  Input should be a valid string [type=string_type, input_value={'Context': 'Health and s..., 'Food_Patient': 'nut'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+Max retries exceeded. Total attempts: 4, Last error: 1 validation error for Label
+roles.INGESTION
+  Input should be a valid string [type=string_type, input_value={'Context': 'Health and s...Food_Patient': 'apples'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+  100/130 rows, 2.0 s/row
+  125/130 rows, 1.9 s/row
+ollama done: 130 new rows -> /Volumes/Extreme SSD/scratch/trifecta/gold_ingr_fix/ollama_gemma_v2.jsonl

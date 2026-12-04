@@ -1,0 +1,8 @@
+/Users/rikhoekstra/develop/trifecta-annotation/data_io/manifest.py:168: UserWarning: 'trifecta_gold_csv' has changed since its mirror ('trifecta_gold_csv_mirror') was last synced (live md5 bd2bdf10e3 != mirror md5 3c7d3cdadd). Re-sync the mirror (e.g. `python -m data_io sync-mirrors`), and check whether anything built from the old version needs to know.
+  self._maybe_warn_stale(logical_name)
+  25/130 rows, 5.2 s/row
+  50/130 rows, 5.4 s/row
+  75/130 rows, 5.2 s/row
+  100/130 rows, 4.6 s/row
+  125/130 rows, 4.1 s/row
+ollama done: 130 new rows -> /Volumes/Extreme SSD/scratch/trifecta/gold_ingr_fix/ollama_qwen_v2.jsonl
