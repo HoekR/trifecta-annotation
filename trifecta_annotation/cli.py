@@ -48,7 +48,7 @@ def _cmd_batch(args: argparse.Namespace) -> None:
         input_path=args.input_path,
     )
     sieve_model = args.step_a_sieve_model
-    if sieve_model is None:
+    if sieve_model is None and not args.no_step_a_sieve:
         from trifecta_annotation.step_a_keepdrop import default_step_a_sieve_model_dir
 
         found = default_step_a_sieve_model_dir()
@@ -123,6 +123,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--step-a-sieve-model",
         default=None,
         help="Fine-tuned KEEP/DROP model dir; sieves LITERARY/TRAVEL/UNKNOWN/… before LLM Step A",
+    )
+    batch.add_argument(
+        "--no-step-a-sieve",
+        action="store_true",
+        help="Do not load the default keep/drop sieve (e.g. evals comparable with pre-sieve predictions)",
     )
     batch.add_argument(
         "--step-a-sieve-threshold",

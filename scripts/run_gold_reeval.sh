@@ -44,8 +44,9 @@ before=$( [[ -f "$OUT" ]] && wc -l < "$OUT" || echo 0 )
 say_ "starting the cascade on the repaired gold at $before rows"
 nohup uv run python scripts/run_progress.py --inputs gold_eval_inputs --output gold_predictions_post_ingr_fix \
   --process "trifecta-batc[h].*gold_predictions_post_ingr_fix" --every 60 --title "Gold re-eval" >> logs/gold_reeval_progress.log 2>&1 &
+# no keep/drop sieve: the old predictions predate it, so the comparison stays clean
 caffeinate -is uv run trifecta-batch --model qwen2.5-coder:latest --input-logical gold_eval_inputs \
-  --output-logical gold_predictions_post_ingr_fix --resume --description "gold re-eval after INGR repair"
+  --output-logical gold_predictions_post_ingr_fix --resume --no-step-a-sieve --description "gold re-eval after INGR repair"
 rc=$?
 
 # 3. compare: new/old predictions against new/old gold
