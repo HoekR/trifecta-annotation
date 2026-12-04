@@ -1,0 +1,29 @@
+DBNL: 44 travel works, 150 literature works sampled
+wrote 64022 documents -> /Volumes/Extreme SSD/scratch/trifecta/admin_food_poc_meal_docs.csv; 3184 hits -> /Volumes/Extreme SSD/scratch/trifecta/admin_food_poc_meal_hits.csv
+source                    dbnl_literature  dbnl_travel  heinsius  heinsius_fr  resolutions
+word                                                                                      
+aan tafel                             114           68        26            0            3
+après-dînée (fr)                        0            0         0           34            0
+avondmaal                             126           84         6            0            5
+banket                                 65           15         1            0            3
+collatie                                5           14        29            0          364
+collation (fr)                          0            0         0            8            0
+diner                                  64           75         2            0            0
+déjeuner (fr)                           0            0         0            2            0
+dîner (fr)                              0            0         0          112            0
+feestmaal                              19            3         0            0            0
+festin (fr)                             0            0         0           10            0
+gasterij                                1           20         0            0            1
+gastmaal                               12           33         0            0            0
+maaltijd                              196          304        74            0           31
+manger (fr)                             0            0         0           60            0
+middagmaal                             51           97        15            0            2
+noenmaal                                3            0         0            0            0
+ontbijt                                92          139         3            0            0
+prandium                                4            1         0            0           89
+repas (fr)                              0            0         0           19            0
+souper                                 23           43         2            0            0
+souper (fr)                             0            0         0           20            0
+tafel van H.H.M. / armen                0            0         6            0            5
+te eten / gegeten                     194          293        87            0            3
+à table (fr)                            0            0         0            4            0

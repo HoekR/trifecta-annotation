@@ -1,0 +1,28 @@
+22 recipe/household works, 17,182,966 characters
+  counted 1/22: "Visser's Nederlandsch-Indisch vegetarisch kookboek" (0.0 min)
+  counted 2/22: "Kwatta's groot kookboek" (0.0 min)
+  counted 3/22: 'Het nieuwste kookboek' (0.1 min)
+  counted 4/22: 'Geïllustreerd kookboek' (0.1 min)
+  counted 5/22: 'Oost-Indisch kookboek' (0.1 min)
+  counted 6/22: 'LDK kookboek 1910' (0.1 min)
+  counted 7/22: 'LDK kookboek 1912' (0.2 min)
+  counted 8/22: 'LDK kookboek 1925' (0.2 min)
+  counted 9/22: 'LDK kookboek 1940' (0.2 min)
+  counted 10/22: 'Oost-Indisch kookboek (tweede druk)' (0.3 min)
+  counted 11/22: 'Oost-Indisch kookboek, bevattende meer dan ... rec' (0.3 min)
+  counted 12/22: 'Indisch kookboek (Gallas Haak-Bastiaanse)' (0.3 min)
+  counted 13/22: 'Betje, de goedkoope keukenmeid (8e druk)' (0.3 min)
+  counted 14/22: 'Het boek der banketbakkerij (Gouffé)' (0.4 min)
+  counted 15/22: 'Kookboek voor gezonden en zieken (Wiel)' (0.4 min)
+  counted 16/22: 'De nieuwe in- en buitenlandsche kock (I. Deel)' (0.4 min)
+  counted 17/22: 'Kookboek Amsterdamsche Huishoudschool 1911 (PDF te' (0.4 min)
+  counted 18/22: 'Kookboek Amsterdamsche Huishoudschool 1920 (PDF te' (0.5 min)
+  counted 19/22: '_vol002volm01_01' (0.5 min)
+  counted 20/22: 'chom003huis01_01' (1.0 min)
+  counted 21/22: 'magi007kooc02_01' (1.0 min)
+  counted 22/22: 'bate002secr02_01' (1.1 min)
+hidden: 60 entries, 189 labels; per band {'<10': 15, '10–99': 15, '100–999': 15, '≥1000': 15}
+166,581 frame-verb anchors (1.2 min)
+259 passages with a hidden entry, 259 control passages (1.6 min)
+passages per band {'10–99': 73, '≥1000': 75, '<10': 36, '100–999': 75}; entries with a passage per band {'10–99': 15, '≥1000': 15, '<10': 15, '100–999': 15}
+wrote 518 rows -> /Volumes/Extreme SSD/scratch/trifecta/long_tail_step1_inputs.jsonl
