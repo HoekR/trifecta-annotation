@@ -27,6 +27,8 @@ from trifecta_annotation.step_a_keepdrop import (
     DROP_LABEL,
     KEEP_LABEL,
     HfStepAKeepDropSieve,
+    default_step_a_sieve_model_dir,
+    resolve_step_a_sieve_model_dir,
     should_apply_sieve_to_input,
     step_a_keep_label,
 )
@@ -34,7 +36,8 @@ from trifecta_annotation.step_a_keepdrop import (
 EXP = Path("/Volumes/Extreme SSD/scratch/trifecta/experiments")
 OUT_DIR = EXP / "sieve_shadow"
 THRESHOLDS = (0.90, 0.95, 0.98, 0.99)
-MODEL_DIR = Path(resolve("trifecta_step_a_keepdrop_models")) / "globertise-keepdrop" / "model"
+
+MODEL_DIR = default_step_a_sieve_model_dir() or resolve_step_a_sieve_model_dir()
 SPLIT_DIR = Path(resolve("trifecta_step_a_keepdrop"))
 
 

@@ -1,0 +1,18 @@
+time=2026-11-21T09:34:13.587+01:00 level=INFO source=routes.go:2484 msg="server config" env="map[HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11435 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:/Users/rikhoekstra/.ollama/models_internal OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:0 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false http_proxy: https_proxy: no_proxy:]"
+time=2026-11-21T09:34:13.587+01:00 level=INFO source=routes.go:2486 msg="Ollama cloud disabled: false"
+time=2026-11-21T09:34:13.587+01:00 level=INFO source=images.go:1033 msg="total blobs: 0"
+time=2026-11-21T09:34:13.587+01:00 level=INFO source=images.go:1042 msg="total unused blobs removed: 0"
+time=2026-11-21T09:34:13.588+01:00 level=INFO source=routes.go:2546 msg="Listening on 127.0.0.1:11435 (version 0.40.17)"
+time=2026-11-21T09:34:13.589+01:00 level=INFO source=runner.go:60 msg="discovering available GPUs..."
+time=2026-11-21T09:34:13.817+01:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h41m24.100229071s consecutive_failures=0
+time=2026-11-21T09:34:16.931+01:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=Metal compute=0.0 name=MTL0 description="Apple M4 Max" libdirs="" driver=0.0 pci_id="" type=iGPU total="28.1 GiB" available="28.1 GiB"
+time=2026-11-21T09:34:16.931+01:00 level=INFO source=routes.go:2596 msg="vram-based default context" total_vram="28.1 GiB" default_num_ctx=32768
+[GIN] 2026/11/21 - 09:34:17 | 200 | 185.708µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/11/21 - 09:34:17 | 200 | 11.875µs |       127.0.0.1 | HEAD     "/"
+time=2026-11-21T09:34:19.351+01:00 level=INFO source=download.go:182 msg="downloading 60e05f210007 in 16 292 MB part(s)"
+time=2026-11-21T09:37:22.775+01:00 level=INFO source=download.go:182 msg="downloading 66b9ea09bd5b in 1 68 B part(s)"
+time=2026-11-21T09:37:23.348+01:00 level=INFO source=download.go:182 msg="downloading 1e65450c3067 in 1 1.6 KB part(s)"
+time=2026-11-21T09:37:23.961+01:00 level=INFO source=download.go:182 msg="downloading 832dd9e00a68 in 1 11 KB part(s)"
+[GIN] 2026/11/21 - 09:37:26 | 200 |     3m0s |       127.0.0.1 | POST     "/api/pull"
+[GIN] 2026/11/21 - 09:37:26 | 200 | 11.542µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/21 - 09:37:26 | 200 |  21.68ms |       127.0.0.1 | GET      "/api/tags"

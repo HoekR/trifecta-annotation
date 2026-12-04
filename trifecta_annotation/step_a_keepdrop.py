@@ -1,8 +1,15 @@
-"""Binary Step A keep/drop export + encoder sieve (genre-routed weak regimes)."""
+"""Binary Step A keep/drop export + encoder sieve (genre-routed weak regimes).
+
+Architecture: HuggingFace ``AutoModelForSequenceClassification`` on the full
+marked KWIC (same harness as ``train_gijsbert`` / ``emanjavacas/gysbert`` frame
+classifier). This is **not** the MaChAmp **token-BIO** stack used with MacBERTh
+in the English ``model-eng`` workshop track.
+"""
 
 from __future__ import annotations
 
 import json
+import os
 import random
 from collections import defaultdict
 from pathlib import Path
@@ -27,6 +34,28 @@ from trifecta_annotation.text_regime import TextRegime
 # sieved regime (UNKNOWN 0.952, LITERARY 0.964, TRAVEL 0.980) while still
 # removing ~45-51% of their Step A calls. Argmax (=0.5) lost 4-8% of real KEEPs.
 DEFAULT_DROP_THRESHOLD = 0.98
+
+# Pretrained base for export/manifest + fine-tune (``scripts/train_step_a_keepdrop.py``).
+DEFAULT_KEEPDROP_MODEL_BASE = "emanjavacas/gysbert"
+DEFAULT_KEEPDROP_RUN_NAME = "gysbert-keepdrop"
+LEGACY_KEEPDROP_RUN_NAME = "globertise-keepdrop"
+
+
+def resolve_step_a_sieve_model_dir(run_name: str | None = None) -> Path:
+    """Fine-tuned weights directory (contains ``config.json``)."""
+    run = run_name or os.environ.get("TRIFECTA_STEP_A_SIEVE_RUN", DEFAULT_KEEPDROP_RUN_NAME)
+    from data_io import resolve
+
+    return Path(resolve("trifecta_step_a_keepdrop_models")) / run / "model"
+
+
+def default_step_a_sieve_model_dir() -> Path | None:
+    """Prefer ``gysbert-keepdrop``; fall back to legacy ``globertise-keepdrop`` if present."""
+    for run in (DEFAULT_KEEPDROP_RUN_NAME, LEGACY_KEEPDROP_RUN_NAME):
+        path = resolve_step_a_sieve_model_dir(run)
+        if (path / "config.json").exists():
+            return path
+    return None
 
 
 class StepAKeepDropSieve(Protocol):
@@ -117,7 +146,7 @@ def export_keepdrop_splits(
     *,
     dev_fraction: float = 0.15,
     seed: int = 42,
-    model_base: str = "globalise/GloBERTise",
+    model_base: str = DEFAULT_KEEPDROP_MODEL_BASE,
 ) -> dict[str, Path]:
     """Write train/dev JSONL + label_manifest for binary Step A keep/drop."""
     out = Path(output_dir).expanduser().resolve()

@@ -85,3 +85,16 @@ Legacy JSON and CSV values (`USING_CURE`, `cure_affliction`, …) are still acce
 ## Correcting English BIO predictions
 
 Token-level CoNLL BIO hand-correction lives in the sibling repo **`trifecta-span-lab`** (spans in the UI; BIO on disk). Label names should stay aligned with this mapping. How that repo was set up: `trifecta-span-lab/docs/CREATING_THE_REPO.md`.
+
+## Dutch hand gold → BIO (export only)
+
+Labelled rows in `gold_labelling_all.csv` can be converted to multi-column BIO TSV for merging with `extracting-food-uses` (`gold_final.tsv`). Literal substring anchoring only; counts for unanchored target/LU and non-literal qualia are printed.
+
+```bash
+uv run python scripts/export_gold_bio.py \
+  --input-logical trifecta_gold_csv \
+  --output-path /path/to/dutch_gold.bio.tsv \
+  --layout extended7
+```
+
+`--layout english6` drops the `INGESTION` column (matches English gold header); Dutch `INGESTION` rows are skipped. Implementation: `trifecta_annotation/adapters/gold_bio_export.py`.

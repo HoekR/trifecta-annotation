@@ -106,6 +106,10 @@ make eval-all
 # Export Step C qualia review CSV
 uv run python scripts/export_step_c_review.py
 # or: make eval-stepc
+
+# Build hand gold → BIO TSV (for merging with extracting-food-uses; does not train)
+uv run python scripts/export_gold_bio.py --layout extended7
+# → resolve("trifecta_gold_bio"), stats → trifecta_gold_bio_stats
 ```
 
 ---
@@ -164,6 +168,6 @@ uv run python scripts/train_gijsbert.py
 2. **Batching Strategy for Large Corpora:**
    - **E5a embedding re-rank (preferred KWIC path):** `make rerank-kwic` / `make batch-kwic-reranked` before heavy A→B→C — cuts Step A waste vs raw KWIC.
    - **Step A pre-filtering:** Run lightweight Step A across the corpus first to discard non-food/metaphors (~20–40% early exit) before triggering heavier Step B & C calls.
-   - **Genre-routed Step A sieve:** Export/train keep/drop (`scripts/export_step_a_keepdrop.py`, `scripts/train_step_a_keepdrop.py`), then `trifecta-batch --step-a-sieve-model <model_dir>` — sieves LITERARY/TRAVEL/UNKNOWN/… before LLM A; RECIPE/MEDICAL skip the encoder. Step B NONE pre-filter still deferred.
+   - **Genre-routed Step A sieve:** Same HF sequence-classifier stack as GijsBERT frame training (`emanjavacas/gysbert` base — not MaChAmp/MacBERTh token-BIO). Export/train: `export_step_a_keepdrop.py`, `train_step_a_keepdrop.py` → `…/gysbert-keepdrop/`. `trifecta-batch` auto-loads the sieve when that model exists; override with `--step-a-sieve-model`. Weak regimes only; RECIPE/MEDICAL skip the encoder.
 3. **Data Integrity & Paths:**
    - Never use ad-hoc hardcoded paths; always use `data_io.resolve(...)` backed by `data_manifest.toml`.

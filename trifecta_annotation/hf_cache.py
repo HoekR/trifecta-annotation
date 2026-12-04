@@ -12,6 +12,7 @@ DEFAULT_FRAME_MODELS: tuple[str, ...] = (
     "emanjavacas/gysbert",
     "emanjavacas/GysBERT-v2",
     "dbmdz/bert-base-historic-dutch-cased",
+    "globalise/GloBERTise",  # legacy Step A sieve base; prefer gysbert for new runs
 )
 
 

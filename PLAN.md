@@ -214,6 +214,8 @@ Legacy preservare `kwic_gold_review` is **not** used for TRIFECTA gold.
 | `ldk2025_analysis_csv` | Flat A→B→C analysis CSV for 20th-c. cookbooks (scratch) |
 | `kwic_inputs` | Normalized `KwicInput` JSONL (scratch) |
 | `trifecta_gold_csv` | Gold labelling spreadsheet (scratch) |
+| `trifecta_gold_bio` | Hand gold → multi-column BIO TSV (scratch; export only) |
+| `trifecta_gold_bio_stats` | BIO export anchoring stats JSON (scratch) |
 | `trifecta_gold_jsonl` | Gold set JSONL mirror (scratch) |
 | `trifecta_gold` | Hand-labelled eval set parquet (scratch) |
 | `gold_eval_inputs` | Gold slice JSONL for eval batch re-runs (scratch) |
@@ -360,6 +362,7 @@ Baseline freeze and training pivot. Steps are **iterative** — expect to loop b
 | Evaluation without new gold: gold by position, food/verb triangulation, two-level cascade | in progress (12 Nov 2026) — [plans/steps/TRIANGULATION.md](plans/steps/TRIANGULATION.md); gold agreement on TEI rows 0.48, not 75% |
 | Food talk in administrative sources (POC): meals in Heinsius letters (NL+FR), resolutions, DBNL literature and travel | **separate track** (Rik, 4 Dec 2026): the object is the meal, not food; compare across source types — [plans/steps/ADMIN_FOOD_POC.md](plans/steps/ADMIN_FOOD_POC.md); trade does not count; precision reading by Rik open |
 | Long tail: the word is scarce, its context is not (frames as regulariser; hide thesaurus entries, see if found) | step 1 done (4 Dec 2026): frame role 6–15%, ingredient question ~60–70% but passage-wide; thesaurus missing common words; candidates.xlsx for Rik — [plans/steps/LONG_TAIL.md](plans/steps/LONG_TAIL.md); next: Rik names the target (which deliverables need item-level coverage), then one yardstick for all sources |
+| Step A sieve encoder: GijsBERT vs GloBERTise (vs MacBERTh stack) | **undecided** — [plans/steps/GYSBERT_KEEPDROP.md](plans/steps/GYSBERT_KEEPDROP.md); production weights still `globertise-keepdrop` until retrain |
 
 ---
 
@@ -777,6 +780,8 @@ Consequence for routing: "exclude absent-regime, save 30% of spend for 15% of ou
 **Genre-routed sieves (2026-11-06, wired):** route by `text_regime` after TEI entry-scope upgrade — see [docs/DECISIONS.md](docs/DECISIONS.md). Harvest stays verb-food; weak regimes may run a binary Step A KEEP/DROP encoder before LLM A (`trifecta-batch --step-a-sieve-model …`); RECIPE/MEDICAL go straight to LLM. Export/train: `scripts/export_step_a_keepdrop.py`, `scripts/train_step_a_keepdrop.py` (user-run GPU). TEI: `attach_tei_scope_to_rows` stamps `tei_scope_head` and may upgrade UNKNOWN → MEDICAL/RECIPE from entry heads.
 
 **Step A keep/drop sieve trained and thresholded (7 Nov 2026).** GloBERTise (`globalise/GloBERTise`) fine-tuned on the 40,715 Step A labels, split by work; ~1h40m on MPS. Model: scratch `step_a_keepdrop/models/globertise-keepdrop/`. Dev accuracy 92.5% (n=7,103) — but accuracy is the wrong metric for a sieve, so `scripts/sweep_step_a_keepdrop.py` reports keep-recall (true KEEPs surviving) and calls saved per regime and threshold; full output in `threshold_sweep.json` beside the model.
+
+**Open (Nov 2026):** GijsBERT vs GloBERTise base, relation to MacBERTh — decision not frozen; see [plans/steps/GYSBERT_KEEPDROP.md](plans/steps/GYSBERT_KEEPDROP.md).
 
 | regime (sieved?) | n | keep-recall @0.5 (argmax) | keep-recall @0.98 | Step A calls saved @0.98 |
 |---|---:|---:|---:|---:|

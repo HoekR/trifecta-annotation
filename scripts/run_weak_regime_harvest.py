@@ -157,7 +157,9 @@ def summarize_counts() -> None:
 def annotate() -> None:
     from trifecta_annotation.batch import load_inputs, run_batch
 
-    model_dir = Path(resolve("trifecta_step_a_keepdrop_models")) / "globertise-keepdrop" / "model"
+    from trifecta_annotation.step_a_keepdrop import default_step_a_sieve_model_dir, resolve_step_a_sieve_model_dir
+
+    model_dir = default_step_a_sieve_model_dir() or resolve_step_a_sieve_model_dir()
     run_batch(
         load_inputs(input_path=resolve(INPUTS)), output_logical=ANNOTATIONS, resume=True,
         parent_sources=[INPUTS], step_a_sieve_model=model_dir,

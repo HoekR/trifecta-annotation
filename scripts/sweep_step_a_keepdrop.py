@@ -24,16 +24,22 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer  # no
 
 from data_io import resolve  # noqa: E402
 
+from trifecta_annotation.step_a_keepdrop import (  # noqa: E402
+    default_step_a_sieve_model_dir,
+    resolve_step_a_sieve_model_dir,
+)
+
 THRESHOLDS = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98)
 
 
 def main() -> None:
     base = Path(resolve("trifecta_step_a_keepdrop"))
+    default_model = default_step_a_sieve_model_dir() or resolve_step_a_sieve_model_dir()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dev", default=str(base / "dev.jsonl"))
-    parser.add_argument("--model-dir", default=str(base / "models" / "globertise-keepdrop" / "model"))
+    parser.add_argument("--model-dir", default=str(default_model))
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--out", default=str(base / "models" / "globertise-keepdrop" / "threshold_sweep.json"))
+    parser.add_argument("--out", default=str(default_model.parent / "threshold_sweep.json"))
     args = parser.parse_args()
 
     device = "mps" if torch.backends.mps.is_available() else "cpu"

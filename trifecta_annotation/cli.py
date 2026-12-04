@@ -47,6 +47,13 @@ def _cmd_batch(args: argparse.Namespace) -> None:
         input_logical=args.input_logical,
         input_path=args.input_path,
     )
+    sieve_model = args.step_a_sieve_model
+    if sieve_model is None:
+        from trifecta_annotation.step_a_keepdrop import default_step_a_sieve_model_dir
+
+        found = default_step_a_sieve_model_dir()
+        if found is not None:
+            sieve_model = str(found)
     path = run_batch(
         inputs,
         output_logical=args.output_logical,
@@ -59,7 +66,7 @@ def _cmd_batch(args: argparse.Namespace) -> None:
         description=args.description,
         script=__file__,
         english_hint=args.english_hint,
-        step_a_sieve_model=args.step_a_sieve_model,
+        step_a_sieve_model=sieve_model,
         step_a_sieve_threshold=args.step_a_sieve_threshold,
     )
     records = load_jsonl(path)

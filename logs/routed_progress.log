@@ -1,0 +1,70 @@
+Traceback (most recent call last):
+  File "/Users/rikhoekstra/develop/trifecta-annotation/scripts/run_progress.py", line 110, in <module>
+    main()
+  File "/Users/rikhoekstra/develop/trifecta-annotation/scripts/run_progress.py", line 80, in main
+    total, _ = count(Path(resolve(a.inputs)))
+                          ^^^^^^^^^^^^^^^^^
+  File "/Users/rikhoekstra/develop/trifecta-annotation/data_io/manifest.py", line 207, in resolve
+    return get_manager(reload=reload).resolve(logical_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rikhoekstra/develop/trifecta-annotation/data_io/manifest.py", line 159, in resolve
+    raise TierUnavailableError(
+data_io.manifest.TierUnavailableError: Tier 'scratch' is unavailable (mount check missing: /Volumes/Extreme SSD). Plug in the drive or set data_manifest.local.toml.
+17:45 reporter on: 7905 of 20354 rows present, report every 60 min
+18:45 run started: 7892 of 20354 rows; speed and finish time from the next report
+19:45 7894 of 20354 rows (39%), 1800.4 s/row, done ~Fri 11:07, 3 error rows
+19:45   machine: ollama: qwen2.5-coder:latest; memory free 45%
+20:45 7896 of 20354 rows (39%), 1800.4 s/row, done ~Fri 11:08, 5 error rows
+20:45   machine: ollama: qwen2.5-coder:latest; memory free 35%
+21:45 7898 of 20354 rows (39%), 1800.4 s/row, done ~Fri 11:10, 7 error rows
+21:45   machine: ollama: qwen2.5-coder:latest; memory free 38%
+22:45 7900 of 20354 rows (39%), 1800.4 s/row, done ~Fri 11:06, 9 error rows
+22:45   machine: ollama: qwen2.5-coder:latest; memory free 35%
+23:45 7902 of 20354 rows (39%), 1800.4 s/row, done ~Fri 11:04, 11 error rows
+23:45   machine: ollama: qwen2.5-coder:latest; memory free 35%
+00:45 7904 of 20354 rows (39%), 1800.4 s/row, done ~Fri 11:03, 13 error rows
+00:45   machine: ollama: qwen2.5-coder:latest; memory free 39%
+01:45 8497 of 20354 rows (42%), 41.7 s/row, done ~Wed 18:58, 14 error rows
+01:45   machine: ollama: qwen2.5-coder:latest; memory free 39%
+02:45 8541 of 20354 rows (42%), 44.4 s/row, done ~Thu 04:24, 16 error rows
+02:45   machine: ollama: qwen2.5-coder:latest; memory free 39%
+03:45 9203 of 20354 rows (45%), 24.7 s/row, done ~Mon 08:19, 16 error rows
+03:45   machine: ollama: qwen2.5-coder:latest; memory free 40%
+04:45 9838 of 20354 rows (48%), 18.5 s/row, done ~Sun 10:48, 16 error rows
+04:45   machine: ollama: qwen2.5-coder:latest; memory free 39%
+05:45 10477 of 20354 rows (51%), 15.3 s/row, done ~Sat 23:48, 16 error rows
+05:45   machine: ollama: qwen2.5-coder:latest; memory free 41%
+06:45 10802 of 20354 rows (53%), 14.8 s/row, done ~Sat 22:09, 17 error rows
+06:45   machine: ollama: qwen2.5-coder:latest; memory free 42%
+07:45 11432 of 20354 rows (56%), 13.2 s/row, done ~Sat 16:32, 17 error rows
+07:45   machine: ollama: qwen2.5-coder:latest; memory free 39%
+08:45 11722 of 20354 rows (58%), 13.2 s/row, done ~Sat 16:19, 18 error rows
+08:45   machine: ollama: qwen2.5-coder:latest; memory free 35%
+09:45 11776 of 20354 rows (58%), 13.9 s/row, done ~Sat 18:54, 18 error rows
+09:45   machine: ollama: nothing loaded; memory free 69%
+09:45 run ended: 11776 of 20354 rows, 18 error rows — NOT complete, check the log
+16:09 reporter on: 11776 of 20354 rows present, report every 60 min
+16:11 reporter on: 11776 of 20354 rows present, report every 60 min
+16:29 reporter on: 11776 of 20354 rows present, report every 60 min
+09:09 reporter on: 12395 of 20354 rows present, report every 60 min
+09:37 reporter on: 12395 of 20354 rows present, report every 60 min
+10:37 run started: 13188 of 20354 rows; speed and finish time from the next report
+11:37 14074 of 20354 rows (69%), 4.1 s/row, done ~Sat 18:43, 20 error rows
+11:37   machine: ollama: qwen2.5-coder:latest; memory free 62%
+12:37 15007 of 20354 rows (74%), 4.0 s/row, done ~Sat 18:30, 20 error rows
+12:37   machine: ollama: qwen2.5-coder:latest; memory free 62%
+13:37 15856 of 20354 rows (78%), 4.0 s/row, done ~Sat 18:41, 21 error rows
+13:37   machine: ollama: qwen2.5-coder:latest; memory free 60%
+14:37 16532 of 20354 rows (81%), 4.3 s/row, done ~Sat 19:12, 23 error rows
+14:37   machine: ollama: qwen2.5-coder:latest; memory free 60%
+15:37 17373 of 20354 rows (85%), 4.3 s/row, done ~Sat 19:11, 23 error rows
+15:37   machine: ollama: qwen2.5-coder:latest; memory free 60%
+16:37 18161 of 20354 rows (89%), 4.3 s/row, done ~Sat 19:16, 25 error rows
+16:37   machine: ollama: qwen2.5-coder:latest; memory free 60%
+17:37 19177 of 20354 rows (94%), 4.2 s/row, done ~Sat 19:00, 25 error rows
+17:37   machine: ollama: qwen2.5-coder:latest; memory free 59%
+18:37 20079 of 20354 rows (99%), 4.2 s/row, done ~Sat 18:57, 25 error rows
+18:37   machine: ollama: qwen2.5-coder:latest; memory free 57%
+19:37 20354 of 20354 rows (100%), 4.5 s/row, done ~Sat 19:37, 25 error rows
+19:37   machine: ollama: nothing loaded; memory free 79%
+19:37 run ended: 20354 of 20354 rows, 25 error rows

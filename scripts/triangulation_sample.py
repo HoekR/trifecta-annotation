@@ -341,7 +341,9 @@ def annotate(tag: str = "", retry_errors: bool = True) -> None:
 
     t = (lambda n: n.replace("triangulation_b_", f"triangulation_b_{tag}_")) if tag else (lambda n: n)
     run_inputs, run_annotations = t(RUN_INPUTS), t(RUN_ANNOTATIONS)
-    model_dir = Path(resolve("trifecta_step_a_keepdrop_models")) / "globertise-keepdrop" / "model"
+    from trifecta_annotation.step_a_keepdrop import default_step_a_sieve_model_dir, resolve_step_a_sieve_model_dir
+
+    model_dir = default_step_a_sieve_model_dir() or resolve_step_a_sieve_model_dir()
     run_batch(
         load_inputs(input_logical=run_inputs), output_logical=run_annotations, resume=True,
         parent_sources=[run_inputs], step_a_sieve_model=model_dir,

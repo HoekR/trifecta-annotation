@@ -7,7 +7,7 @@ Reports keep-recall / drop-precision by ``text_regime`` on the held-out works.
     uv run python scripts/export_step_a_keepdrop.py --summary
     uv run python scripts/train_step_a_keepdrop.py \\
       --data-dir "$(uv run python -c 'from data_io import resolve; print(resolve(\"trifecta_step_a_keepdrop\"))')" \\
-      --output-dir "$(uv run python -c 'from data_io import resolve; print(resolve(\"trifecta_step_a_keepdrop_models\"))')/globertise-keepdrop"
+      --output-dir "$(uv run python -c 'from data_io import resolve; print(resolve(\"trifecta_step_a_keepdrop_models\"))')/gysbert-keepdrop"
 """
 
 from __future__ import annotations

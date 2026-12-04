@@ -15,7 +15,10 @@ from pathlib import Path
 
 from data_io import load_jsonl, resolve
 
-from trifecta_annotation.step_a_keepdrop import export_keepdrop_splits
+from trifecta_annotation.step_a_keepdrop import (
+    DEFAULT_KEEPDROP_MODEL_BASE,
+    export_keepdrop_splits,
+)
 
 DEFAULT_SOURCES = (
     "trifecta_annotations",
@@ -48,7 +51,7 @@ def main() -> None:
         help="Manifest logical names to merge (default: four cascade sources)",
     )
     parser.add_argument("--output-dir", default=None, help="Default: scratch trifecta/step_a_keepdrop")
-    parser.add_argument("--model-base", default="globalise/GloBERTise")
+    parser.add_argument("--model-base", default=DEFAULT_KEEPDROP_MODEL_BASE)
     parser.add_argument("--dev-fraction", type=float, default=0.15)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--summary", action="store_true")
