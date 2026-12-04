@@ -145,4 +145,4 @@ next; measure them separately, earliest first, on recall (cascade stage metrics)
      data exists.
 4. **Corpus layer separately:** the Indies gap is a collection question (which cookbooks are missing), tracked in
    `plans/steps/INDIES_NAMES.md`, not solved by vocabulary.
-5. **Then broaden:** other genres, structural slots (recipe titles), deputies as a second case.
+5. **Then broaden:** other genres (but note: in administrative sources the object is the meal, not the food item, a separate track: `ADMIN_FOOD_POC.md`), structural slots (recipe titles), deputies as a second case.

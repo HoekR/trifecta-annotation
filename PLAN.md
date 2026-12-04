@@ -358,7 +358,7 @@ Baseline freeze and training pivot. Steps are **iterative** — expect to loop b
 | Food harvest for colleagues (export + starter notebook) | shared in Trifecta-event (10 Nov); later: run without install (HTML / SURF Jupyter / Colab) — [plans/steps/FOOD_HARVEST_SHARING.md](plans/steps/FOOD_HARVEST_SHARING.md) |
 | Cooking times in the cookbooks | **parked** (9 Nov 2026: needs recipe-as-unit) — [plans/steps/COOKING_TIMES.md](plans/steps/COOKING_TIMES.md) |
 | Evaluation without new gold: gold by position, food/verb triangulation, two-level cascade | in progress (12 Nov 2026) — [plans/steps/TRIANGULATION.md](plans/steps/TRIANGULATION.md); gold agreement on TEI rows 0.48, not 75% |
-| Food talk in administrative sources (POC): meals in Heinsius letters (NL+FR), resolutions, DBNL literature and travel | report done (3 Dec 2026) — [plans/steps/ADMIN_FOOD_POC.md](plans/steps/ADMIN_FOOD_POC.md); trade does not count; precision reading by Rik open |
+| Food talk in administrative sources (POC): meals in Heinsius letters (NL+FR), resolutions, DBNL literature and travel | **separate track** (Rik, 4 Dec 2026): the object is the meal, not food; compare across source types — [plans/steps/ADMIN_FOOD_POC.md](plans/steps/ADMIN_FOOD_POC.md); trade does not count; precision reading by Rik open |
 | Long tail: the word is scarce, its context is not (frames as regulariser; hide thesaurus entries, see if found) | step 1 done (4 Dec 2026): frame role 6–15%, ingredient question ~60–70% but passage-wide; thesaurus missing common words; candidates.xlsx for Rik — [plans/steps/LONG_TAIL.md](plans/steps/LONG_TAIL.md); next: Rik names the target (which deliverables need item-level coverage), then one yardstick for all sources |
 
 ---

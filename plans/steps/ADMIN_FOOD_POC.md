@@ -92,3 +92,30 @@ Is there more talk about food in some administrative sources than in others?
 - Letters are about twice as long as resolutions, so per-document shares and per-word rates can rank the two
   differently. Report both.
 - HTR and OCR noise differ between the sources and can hide food words differently.
+
+## Separate track (Rik, 4 Dec 2026)
+
+- The administrative sources were added **on purpose**, on the suspicion that their contexts differ from recipe
+  and household works. Confirmed: **food as such is not in them, meals are** (food appears as commodity/trade,
+  which does not count; the food talk is meals and eating occasions).
+- So this is **a separate track**, not a sub-case of the food pipeline: its unit is the meal (an occasion: who
+  eats with whom, when, at whose cost), not the food item. It merits **comparison across source types**: the
+  ladder resolutions 4.9 → letters ~50 → literature 124 → travel 197 meal mentions per million words (1650–1799)
+  is the first result; cookbooks, diaries or newspapers would place the other ends.
+- Consequence for the long-tail track (`LONG_TAIL.md`): contexts learned in recipe works will not transfer to
+  these sources; "broaden to other genres" means a different object, not just more text.
+- Open: Rik's precision reading of the meal hits per source (~50 each) before rates are compared further.
+
+### Mode of communication, not genre (Rik, 4 Dec 2026)
+
+- The sources convey a **mode of communication** more than a genre: deciding/recording (resolutions), reporting
+  (letters), narrating (literature, travel), instructing (recipe and household works). The meal ladder reads as a
+  ladder of modes ("from deciding to narrating"), not of genres.
+- Mode predicts the object: instructing handles items (ingredients, dishes), narrating has occasions (meals),
+  deciding has costs and protocol.
+- **Hypothesis (Claude), doubted by Rik, unproven:** mode may change within a work (a letter narrates a dinner
+  then reports business) and so belong to the passage, while the text regime
+  (`trifecta_annotation/text_regime.py`) is set per work. Rik's default: mode belongs to the work.
+- To prove it, mode must vary more within works than a per-work label can absorb: label a sample of passages
+  per work by mode and compare within-work with between-work variation. If most works are one mode, per-work stays.
+  Not started.
