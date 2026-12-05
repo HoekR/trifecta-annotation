@@ -45,8 +45,8 @@ misses what nobody wrote down; a model misses what it never saw. Comparing them 
    Gutenberg catalogue (1,126 Dutch texts):
    - Missing cookbooks: Davidis, *Keukenboek* 5th pr. 1873 (#37790); Valk-Heijnsdijk, *De Vegetarische Keuken*
      4th pr. c. 1921 (#25139).
-   - Missing travel, relevant to the Indies gap: ~25 issues of *De Aarde en haar Volken* 1868–1917 (Java,
-     Sumatra/Atjeh, Molukken, Zuid-Celebes, Vorstenlanden); A. de Wit, *Natuur en Menschen in Indië*; Jongejans,
+   - Missing travel, relevant to the Indies gap: the whole series *De Aarde en haar Volken* 1868–1917 (157 issues,
+     29 on Asia: Java, Sumatra/Atjeh, Molukken, Zuid-Celebes, Vorstenlanden; one register, the whole world); A. de Wit, *Natuur en Menschen in Indië*; Jongejans,
      *Uit Dajakland*; Perelaer; Bontekoe's *Journael*; Stedman, *Reize naar Surinamen* parts 2–4 (we have part 1).
    - Already in, but better on Gutenberg: *Visser's* 1911 (#57495), same edition. Our re-OCR has 458 words split
      by line-break hyphens (*peter-selie*, invisible to matching), Gutenberg 4; the HTML marks 384 headings
@@ -56,6 +56,8 @@ misses what nobody wrote down; a model misses what it never saw. Comparing them 
      our OCR. So #64339 is a missing cookbook to add; the earlier comparison of Indies terms (1,061 vs 463) compared
      two books and says nothing about OCR loss. Lineage: the anonymous title in its 2nd (1870) and 15th (1913)
      printing, and Catenius as author of two Indies books (1902, 1911).
+   - **Fetching (5 Dec):** `scripts/fetch_gutenberg_nl.py` → scratch `gutenberg_nl` (183 texts: 157 series, 17
+     travel, 5 medicine, 4 cookbooks; .txt + HTML; `selection.csv` with kind and region).
    - Rule: where a proofread Gutenberg text exists, prefer it over OCR; take the HTML, not the .txt, for the headings.
    - **Gold for cookbook PDF processing** (Rik, 5 Dec). Visser 1911 is the same edition in Gutenberg HTML and in our
      re-OCR, so the 384 Gutenberg headings are gold recipe boundaries for the OCR text. Any recipe segmenter for
@@ -98,11 +100,14 @@ DeepL (Rik, paid), Haiku (blind to `Eng_translation`), the thesaurus's own `Eng_
 
 | | agree |
 |---|---|
-| DeepL – Haiku (795) | 54% |
-| DeepL – existing (322) | 63% |
-| Haiku – existing (322) | 69% |
+| DeepL – Haiku (795) | 57% |
+| DeepL – existing (322) | 64% |
+| Haiku – existing (322) | 70% |
 
-- 402 concepts agree; **335 agree and are found in the English event vocabulary**: candidate links with an
+Agreement is up to case, plural, spacing, spelling variant (word by word, ≥ 0.8 similar, same first letter or
+j/g, c/k, i/y: *Cadix/cadiz*, *jenever/genever*; Rik: a variant is not a difference) or a shared WordNet synset.
+
+- 425 concepts agree; **335 agree and are found in the English event vocabulary**: candidate links with an
   English frequency. Found in the event list: existing 200/322, DeepL 410, Haiku 500.
 - Error profiles differ, which is what makes the comparison useful:
   - **DeepL is literal and leaves unknown historical words untranslated** (*bastaert, beatilles, blancmengier,
@@ -112,4 +117,19 @@ DeepL (Rik, paid), Haiku (blind to `Eng_translation`), the thesaurus's own `Eng_
     *bigge* → barley (piglet), *hom* → hop (milt), *zwoord* → swordfish (pork rind).
   - Many remaining disagreements are near-synonyms (anise/aniseed, pickle/gherkin, bouillon/broth): one concept,
     two English labels; both can go in the English column.
-- Review file for Rik: scratch `two_sided_vocab/translations_compared.xlsx` (disagreements first, column `rik_english`).
+- Review file for Rik: scratch `two_sided_vocab/translations_compared.xlsx` (column `problem`: 223 rows flagged,
+  8 known errors checked by hand in red; disagreements first; column `rik_english`). Kept off the public repo.
+
+## Next (in order)
+
+1. **Rik:** review `translations_compared.xlsx`: the red rows and "all three differ" (52) first; fill `rik_english`.
+2. **Dutch Gutenberg in the corpus:** HTML → text with headings kept; add Davidis, Valk-Heijnsdijk, Catenius
+   *Nieuw volledig*, the series and the travel texts to the harvest (genre/regime per text: cookbooks RECIPE,
+   series TRAVEL); replace the Visser OCR by the Gutenberg text.
+3. **Visser as gold:** score de-hyphenation and recipe segmentation of the OCR against the Gutenberg version
+   before touching the other cookbook PDFs.
+4. **Build the two-column thesaurus** from the reviewed links: Dutch labels and variants | English labels and
+   variants | frequency per side; WordNet → Open Dutch WordNet as a second link source for the concepts without
+   an agreed translation. Then the matcher reads both columns.
+5. **English full texts:** the 77 event works (licence per source first), raw counts for both sides.
+6. **Compare the two initial views** (step 4 above), after Rik's gate.
