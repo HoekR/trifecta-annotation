@@ -93,7 +93,7 @@ Step B, new predictions against repaired gold:
 
 ## Step 3, first round: three English renderings (5 Dec; `scripts/two_sided_translate_compare.py`)
 
-Input: 795 concepts (`docs/evidence/two_sided_vocab/deepl_input.*`, label + type + 3 alt labels as context).
+Input: 795 concepts (scratch `two_sided_vocab`: `deepl_input.*`; kept off the public repo, 5 Dec, label + type + 3 alt labels as context).
 DeepL (Rik, paid), Haiku (blind to `Eng_translation`), the thesaurus's own `Eng_translation` (322 concepts).
 
 | | agree |
@@ -112,4 +112,4 @@ DeepL (Rik, paid), Haiku (blind to `Eng_translation`), the thesaurus's own `Eng_
     *bigge* → barley (piglet), *hom* → hop (milt), *zwoord* → swordfish (pork rind).
   - Many remaining disagreements are near-synonyms (anise/aniseed, pickle/gherkin, bouillon/broth): one concept,
     two English labels; both can go in the English column.
-- Review file for Rik: `translations_compared.xlsx` (disagreements first, column `rik_english`).
+- Review file for Rik: scratch `two_sided_vocab/translations_compared.xlsx` (disagreements first, column `rik_english`).

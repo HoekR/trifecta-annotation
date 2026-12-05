@@ -4,13 +4,15 @@ Sources: the thesaurus's own `Eng_translation` (partial), DeepL (Rik, paid, labe
 (blind to `Eng_translation`). Each English term is also checked against the English event vocabulary
 (`event_en_food_terms`): a hit gives a candidate link to the English side with its mention count.
 
-Writes docs/evidence/two_sided_vocab/{compare.md, translations_compared.xlsx}.
+Inputs and the xlsx live on scratch (`two_sided_vocab`; the repo is public and the thesaurus is not); only the
+summary docs/evidence/two_sided_vocab/compare.md is in the repo.
 Run: env -u VIRTUAL_ENV uv run python scripts/two_sided_translate_compare.py
 """
 from __future__ import annotations
 
 import re
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import pandas as pd
@@ -18,7 +20,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data_io import resolve  # noqa: E402
 
-D = Path(__file__).resolve().parents[1] / "docs" / "evidence" / "two_sided_vocab"
+DOCS = Path(__file__).resolve().parents[1] / "docs" / "evidence" / "two_sided_vocab"
 
 # Checked by hand (5 Dec 2026). Pref_label -> what is wrong. Red in the xlsx.
 KNOWN_ERRORS = {
@@ -79,6 +81,7 @@ def _mark(xl: Path, cols: list[str]) -> None:
 
 
 def main() -> None:
+    D = Path(resolve("two_sided_vocab"))
     t = pd.read_csv(D / "thesaurus_for_translation.csv")
     deepl = [ln.rstrip("\n") for ln in (D / "deelpl_output.txt").open(encoding="utf-8")]
     assert len(deepl) == len(t), (len(deepl), len(t))
@@ -117,11 +120,27 @@ def main() -> None:
                 return evd.at[c, "synset"]
         return None
 
+    alt = {frozenset("jg"), frozenset("ck"), frozenset("iy")}
+
+    def variant(a: str, b: str) -> bool:
+        """Spelling variants, word by word (Rik: cadiz/cadix is a variant, not a difference): same number of words,
+        each pair equal, or >= 0.8 similar with the same first letter (or j/g, c/k, i/y). white/tea stays different."""
+        wa, wb = a.split(), b.split()
+        if len(wa) != len(wb):
+            return False
+        for x, y in zip(wa, wb):
+            if x == y or set(singular(x)) & set(singular(y)):
+                continue
+            if not (x[0] == y[0] or frozenset((x[0], y[0])) in alt) or SequenceMatcher(None, x, y).ratio() < 0.8:
+                return False
+        return True
+
     def same(a: str, b: str) -> bool:
-        """Equal up to plural, spaces/hyphens (red currant = redcurrant), or the same WordNet synset."""
+        """Equal up to case, plural, spaces/hyphens (red currant = redcurrant), spelling variant, or the same
+        WordNet synset."""
         if not (a and b):
             return False
-        if squash(a) & squash(b):
+        if squash(a) & squash(b) or variant(a, b):
             return True
         sa, sb = synset(a), synset(b)
         return sa is not None and sa == sb
@@ -150,9 +169,10 @@ def main() -> None:
         out = []
         if str(r.Pref_label).lower() in KNOWN_ERRORS:
             out.append("KNOWN ERROR: " + KNOWN_ERRORS[str(r.Pref_label).lower()])
-        if r.deepl.strip().lower() == str(r.Pref_label).strip().lower():
+        confirmed = r.status == "agree"  # the other source confirms: untranslated / low confidence is noise then
+        if not confirmed and r.deepl.strip().lower() == str(r.Pref_label).strip().lower():
             out.append("DeepL left it untranslated")
-        if str(r.haiku_confidence).lower() == "low":
+        if not confirmed and str(r.haiku_confidence).lower() == "low":
             out.append("Haiku low confidence (often a guess)")
         if str(r.haiku_ambiguous).lower() == "yes":
             out.append("ambiguous word")
@@ -190,7 +210,7 @@ def main() -> None:
         *[f"| {r.Pref_label} | {r.Type if isinstance(r.Type, str) else ''} | {r.existing if isinstance(r.existing, str) else ''} "
           f"| {r.deepl} | {r.haiku} |" for r in df[~df.deepl_eq_haiku].head(40).itertuples()],
     ]
-    (D / "compare.md").write_text("\n".join(lines) + "\n")
+    (DOCS / "compare.md").write_text("\n".join(lines) + "\n")
     cols = ["ID", "Pref_label", "Type", "Alt_label", "existing", "deepl", "haiku", "haiku_confidence",
             "haiku_ambiguous", "haiku_note", "status", "problem", "linked_term", "deepl_event_n", "rik_english"]
     order = {"all differ": 0, "DeepL vs Haiku": 1, "DeepL odd one out": 2, "Haiku odd one out": 3,
@@ -204,7 +224,7 @@ def main() -> None:
     n_flag = int((df.problem != "").sum())
     lines.insert(lines.index("## Haiku confidence"), f"Flagged in the xlsx (`problem`): {n_flag} rows, of which {n_known} "
                  "known errors checked by hand (red); other flags orange.\n")
-    (D / "compare.md").write_text("\n".join(lines) + "\n")
+    (DOCS / "compare.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:32]), flush=True)
 
 

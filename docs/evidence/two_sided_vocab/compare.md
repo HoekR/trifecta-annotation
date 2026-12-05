@@ -6,19 +6,19 @@
 
 | pair | rows | agree |
 |---|---|---|
-| DeepL – Haiku | 795 | 54% |
-| DeepL – existing | 322 | 63% |
-| Haiku – existing | 322 | 69% |
+| DeepL – Haiku | 795 | 57% |
+| DeepL – existing | 322 | 64% |
+| Haiku – existing | 322 | 70% |
 
 ## Status
 
 | status | rows |
 |---|---|
-| agree | 402 |
-| DeepL vs Haiku | 259 |
+| agree | 425 |
+| DeepL vs Haiku | 239 |
 | all differ | 52 |
-| DeepL odd one out | 36 |
-| DeepL+Haiku vs existing | 31 |
+| DeepL odd one out | 35 |
+| DeepL+Haiku vs existing | 29 |
 | Haiku odd one out | 15 |
 
 ## Found in the English event vocabulary (candidate link to the English side)
@@ -28,9 +28,9 @@
 | existing | 200 of 322 |
 | deepl | 410 of 795 |
 | haiku | 500 of 795 |
-| **DeepL and Haiku agree and found** | **335** |
+| **DeepL and Haiku agree and found** | **338** |
 
-Flagged in the xlsx (`problem`): 261 rows, of which 8 known errors checked by hand (red); other flags orange.
+Flagged in the xlsx (`problem`): 223 rows, of which 8 known errors checked by hand (red); other flags orange.
 
 ## Haiku confidence
 
@@ -59,27 +59,27 @@ Flagged in the xlsx (`problem`): 261 rows, of which 8 known errors checked by ha
 | beuling |  |  | sausage | bleak |
 | bigge |  |  | piglet | barley |
 | bipeper | sauce |  | bipeper | pepper sauce |
-| blancmengier |  |  | blancmengier | blancmange |
 | bloem | grain | flour | wheat | flour |
 | bloemstengels |  | flower stems | flower stalks | cauliflower stalks |
 | boerenbonen | vegetable | farmer's beans, broad beans | farmers’ beans | field bean |
 | bokking | fish | bloater | smoked herring | bloater |
 | boom-olie |  |  | tree oil | olive oil |
 | borstbeen |  |  | sternum | breastbone |
-| Borstorffer-appelen |  |  | Borstorffer apples | borstorff apple |
 | bottels |  |  | bottels | bottle |
 | bouiljon |  |  | bouillon | broth |
 | bout |  |  | leg | joint |
 | braadharing | fish | roasted herring | roasted herring | fried herring |
 | brisiert eyeren |  |  | beaten eggs | scrambled eggs |
 | broodzuiker |  | sugarloaf | bread sugar | loaf sugar |
-| Bruagie sout |  |  | Bruagie salt | brouage salt |
 | bruwet |  |  | stew | ragout |
 | bruyn taerten |  |  | brown pies | brown tart |
 | bry |  |  | bry | porridge |
 | buuckzieck [haring] |  |  | buuckzieck | buckling |
 | buykvis |  |  | buykvis | bellyfish |
-| Cadix zout |  |  | Cadix salt | cadiz salt |
 | caes-taerte |  | cheese pie | caes-taerte | cheese tart |
-| Cageliary zout |  |  | Cageliary salt | cagliari salt |
 | calani aromatice |  |  | calani aromatice | sweet flag |
+| calijsken |  |  | calijsken | chicken potage |
+| calmus |  |  | calmus | sweet flag |
+| campernoellien |  |  | campernoellien | mushroom |
+| canarij suycker |  |  | canarij sugar | canary sugar |
+| candeel |  |  | candeel | posset |
