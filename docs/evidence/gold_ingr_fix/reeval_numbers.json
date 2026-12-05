@@ -1,0 +1,1116 @@
+{
+ "evals": {
+  "pred_new__gold_new": {
+   "total": 1674,
+   "step_a_entity_accuracy": 0.8990442054958184,
+   "step_b_accuracy": 0.6776416539050536,
+   "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.675609756097561,
+    "CURE": 0.7164179104477612,
+    "INGESTION": 0.7352941176470589,
+    "NONE": 0.2169811320754717,
+    "PRESERVING": 0.9513888888888888
+   },
+   "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.9279731993299832,
+    "CURE": 0.6274509803921569,
+    "INGESTION": 0.43103448275862066,
+    "NONE": 0.21296296296296297,
+    "PRESERVING": 0.5
+   },
+   "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.7819336626676077,
+    "CURE": 0.6689895470383276,
+    "INGESTION": 0.5434782608695653,
+    "NONE": 0.2149532710280374,
+    "PRESERVING": 0.6555023923444976
+   },
+   "dropout_agreement": 0.9002389486260454
+  },
+  "pred_old__gold_new": {
+   "total": 451,
+   "step_a_entity_accuracy": 0.7627494456762749,
+   "step_b_accuracy": 0.534965034965035,
+   "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.4772727272727273,
+    "CURE": 0.7073170731707317,
+    "INGESTION": 0.7818181818181819,
+    "NONE": 0.26506024096385544,
+    "PRESERVING": 0.8947368421052632
+   },
+   "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.6885245901639344,
+    "CURE": 0.5272727272727272,
+    "INGESTION": 0.4725274725274725,
+    "NONE": 0.5789473684210527,
+    "PRESERVING": 0.4146341463414634
+   },
+   "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.5637583892617449,
+    "CURE": 0.6041666666666666,
+    "INGESTION": 0.589041095890411,
+    "NONE": 0.36363636363636365,
+    "PRESERVING": 0.5666666666666667
+   },
+   "dropout_agreement": 0.7671840354767184
+  },
+  "pred_new__gold_old": {
+   "total": 1674,
+   "step_a_entity_accuracy": 0.8990442054958184,
+   "step_b_accuracy": 0.5099540581929556,
+   "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.4121951219512195,
+    "CURE": 0.6716417910447762,
+    "INGESTION": 0.7745098039215687,
+    "NONE": 0.20754716981132076,
+    "PRESERVING": 0.9513888888888888
+   },
+   "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.896551724137931,
+    "CURE": 0.6122448979591837,
+    "INGESTION": 0.16808510638297872,
+    "NONE": 0.5789473684210527,
+    "PRESERVING": 0.5
+   },
+   "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.5647451963241437,
+    "CURE": 0.6405693950177935,
+    "INGESTION": 0.27622377622377625,
+    "NONE": 0.3055555555555556,
+    "PRESERVING": 0.6555023923444976
+   },
+   "dropout_agreement": 0.9002389486260454
+  },
+  "pred_old__gold_old": {
+   "total": 451,
+   "step_a_entity_accuracy": 0.7627494456762749,
+   "step_b_accuracy": 0.534965034965035,
+   "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.4772727272727273,
+    "CURE": 0.7073170731707317,
+    "INGESTION": 0.7818181818181819,
+    "NONE": 0.26506024096385544,
+    "PRESERVING": 0.8947368421052632
+   },
+   "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.6885245901639344,
+    "CURE": 0.5272727272727272,
+    "INGESTION": 0.4725274725274725,
+    "NONE": 0.5789473684210527,
+    "PRESERVING": 0.4146341463414634
+   },
+   "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.5637583892617449,
+    "CURE": 0.6041666666666666,
+    "INGESTION": 0.589041095890411,
+    "NONE": 0.36363636363636365,
+    "PRESERVING": 0.5666666666666667
+   },
+   "dropout_agreement": 0.7671840354767184
+  }
+ },
+ "matched": {
+  "pred_new__gold_new": {
+   "n": 1381,
+   "accuracy": 0.6408399710354815,
+   "gold_dist": {
+    "INGESTION": 176,
+    "CURE": 177,
+    "NONE": 111,
+    "COOKING_CREATION": 630,
+    "PRESERVING": 287
+   },
+   "pred_dist": {
+    "INGESTION": 102,
+    "CURE": 134,
+    "NONE": 106,
+    "COOKING_CREATION": 820,
+    "PRESERVING": 144,
+    "dropped": 75
+   },
+   "none_rate_pred": 0.07675597393193338,
+   "none_rate_gold": 0.08037653874004344,
+   "gold_none_recall": 0.2072072072072072,
+   "confusion": {
+    "COOKING_CREATION": {
+     "COOKING_CREATION": 554,
+     "CURE": 15,
+     "INGESTION": 11,
+     "NONE": 12,
+     "PRESERVING": 5,
+     "dropped": 33
+    },
+    "CURE": {
+     "COOKING_CREATION": 40,
+     "CURE": 96,
+     "INGESTION": 4,
+     "NONE": 12,
+     "PRESERVING": 1,
+     "dropped": 24
+    },
+    "INGESTION": {
+     "COOKING_CREATION": 43,
+     "CURE": 18,
+     "INGESTION": 75,
+     "NONE": 38,
+     "PRESERVING": 0,
+     "dropped": 2
+    },
+    "NONE": {
+     "COOKING_CREATION": 73,
+     "CURE": 4,
+     "INGESTION": 7,
+     "NONE": 23,
+     "PRESERVING": 1,
+     "dropped": 3
+    },
+    "PRESERVING": {
+     "COOKING_CREATION": 110,
+     "CURE": 1,
+     "INGESTION": 5,
+     "NONE": 21,
+     "PRESERVING": 137,
+     "dropped": 13
+    }
+   },
+   "by_band": {
+    "100–999": {
+     "n": 141,
+     "accuracy": 0.7092198581560284
+    },
+    "1k–9,999": {
+     "n": 495,
+     "accuracy": 0.6707070707070707
+    },
+    "< 100": {
+     "n": 16,
+     "accuracy": 0.5
+    },
+    "not matched": {
+     "n": 439,
+     "accuracy": 0.5876993166287016
+    },
+    "≥ 10k": {
+     "n": 290,
+     "accuracy": 0.6448275862068965
+    }
+   },
+   "by_group_band": {
+    "Dutch | 100–999": {
+     "n": 119,
+     "accuracy": 0.680672268907563
+    },
+    "Dutch | 1k–9,999": {
+     "n": 299,
+     "accuracy": 0.5852842809364549
+    },
+    "Dutch | < 100": {
+     "n": 16,
+     "accuracy": 0.5
+    },
+    "Dutch | ≥ 10k": {
+     "n": 191,
+     "accuracy": 0.581151832460733
+    },
+    "English (glossary) | 100–999": {
+     "n": 22,
+     "accuracy": 0.8636363636363636
+    },
+    "English (glossary) | 1k–9,999": {
+     "n": 196,
+     "accuracy": 0.8010204081632653
+    },
+    "English (glossary) | ≥ 10k": {
+     "n": 99,
+     "accuracy": 0.7676767676767676
+    },
+    "not matched | not matched": {
+     "n": 439,
+     "accuracy": 0.5876993166287016
+    }
+   },
+   "by_lang": {
+    "en": {
+     "n": 746,
+     "accuracy": 0.7037533512064343
+    },
+    "nl": {
+     "n": 635,
+     "accuracy": 0.5669291338582677
+    }
+   },
+   "by_lang_band": {
+    "en | 100–999": {
+     "n": 209,
+     "accuracy": 0.7511961722488039
+    },
+    "en | 1k–9,999": {
+     "n": 379,
+     "accuracy": 0.7467018469656992
+    },
+    "en | < 100": {
+     "n": 60,
+     "accuracy": 0.5833333333333334
+    },
+    "en | not matched": {
+     "n": 65,
+     "accuracy": 0.4153846153846154
+    },
+    "en | ≥ 10k": {
+     "n": 33,
+     "accuracy": 0.696969696969697
+    },
+    "nl | 100–999": {
+     "n": 105,
+     "accuracy": 0.6666666666666666
+    },
+    "nl | 1k–9,999": {
+     "n": 249,
+     "accuracy": 0.5823293172690763
+    },
+    "nl | < 100": {
+     "n": 15,
+     "accuracy": 0.5333333333333333
+    },
+    "nl | not matched": {
+     "n": 123,
+     "accuracy": 0.4878048780487805
+    },
+    "nl | ≥ 10k": {
+     "n": 143,
+     "accuracy": 0.5384615384615384
+    }
+   },
+   "by_lang_none_recall": {
+    "en": 0.034482758620689655,
+    "nl": 0.2682926829268293
+   },
+   "by_lang_f1": {
+    "en": {
+     "COOKING_CREATION": {
+      "n_gold": 367,
+      "f1": 0.8024096385542168
+     },
+     "CURE": {
+      "n_gold": 62,
+      "f1": 0.736
+     },
+     "INGESTION": {
+      "n_gold": 61,
+      "f1": 0.6095238095238097
+     },
+     "PRESERVING": {
+      "n_gold": 227,
+      "f1": 0.6647058823529411
+     },
+     "NONE": {
+      "n_gold": 29,
+      "f1": 0.038461538461538464
+     }
+    },
+    "nl": {
+     "COOKING_CREATION": {
+      "n_gold": 263,
+      "f1": 0.7129032258064516
+     },
+     "CURE": {
+      "n_gold": 115,
+      "f1": 0.5376344086021505
+     },
+     "INGESTION": {
+      "n_gold": 115,
+      "f1": 0.49710982658959535
+     },
+     "PRESERVING": {
+      "n_gold": 60,
+      "f1": 0.5274725274725275
+     },
+     "NONE": {
+      "n_gold": 82,
+      "f1": 0.2666666666666667
+     }
+    }
+   }
+  },
+  "pred_old__gold_new": {
+   "n": 299,
+   "accuracy": 0.5117056856187291,
+   "gold_dist": {
+    "INGESTION": 93,
+    "CURE": 59,
+    "NONE": 40,
+    "COOKING_CREATION": 65,
+    "PRESERVING": 42
+   },
+   "pred_dist": {
+    "INGESTION": 55,
+    "CURE": 41,
+    "NONE": 83,
+    "COOKING_CREATION": 88,
+    "PRESERVING": 19,
+    "dropped": 13
+   },
+   "none_rate_pred": 0.27759197324414714,
+   "none_rate_gold": 0.13377926421404682,
+   "gold_none_recall": 0.55,
+   "confusion": {
+    "COOKING_CREATION": {
+     "COOKING_CREATION": 42,
+     "CURE": 4,
+     "INGESTION": 3,
+     "NONE": 11,
+     "PRESERVING": 1,
+     "dropped": 4
+    },
+    "CURE": {
+     "COOKING_CREATION": 13,
+     "CURE": 29,
+     "INGESTION": 4,
+     "NONE": 9,
+     "PRESERVING": 0,
+     "dropped": 4
+    },
+    "INGESTION": {
+     "COOKING_CREATION": 11,
+     "CURE": 3,
+     "INGESTION": 43,
+     "NONE": 34,
+     "PRESERVING": 0,
+     "dropped": 2
+    },
+    "NONE": {
+     "COOKING_CREATION": 6,
+     "CURE": 4,
+     "INGESTION": 5,
+     "NONE": 22,
+     "PRESERVING": 1,
+     "dropped": 2
+    },
+    "PRESERVING": {
+     "COOKING_CREATION": 16,
+     "CURE": 1,
+     "INGESTION": 0,
+     "NONE": 7,
+     "PRESERVING": 17,
+     "dropped": 1
+    }
+   },
+   "by_band": {
+    "100–999": {
+     "n": 59,
+     "accuracy": 0.6610169491525424
+    },
+    "1k–9,999": {
+     "n": 155,
+     "accuracy": 0.4967741935483871
+    },
+    "< 100": {
+     "n": 12,
+     "accuracy": 0.5833333333333334
+    },
+    "not matched": {
+     "n": 3,
+     "accuracy": 0.6666666666666666
+    },
+    "≥ 10k": {
+     "n": 70,
+     "accuracy": 0.4
+    }
+   },
+   "by_group_band": {
+    "Dutch | 100–999": {
+     "n": 59,
+     "accuracy": 0.6610169491525424
+    },
+    "Dutch | 1k–9,999": {
+     "n": 155,
+     "accuracy": 0.4967741935483871
+    },
+    "Dutch | < 100": {
+     "n": 12,
+     "accuracy": 0.5833333333333334
+    },
+    "Dutch | ≥ 10k": {
+     "n": 70,
+     "accuracy": 0.4
+    },
+    "not matched | not matched": {
+     "n": 3,
+     "accuracy": 0.6666666666666666
+    }
+   },
+   "by_lang": {
+    "en": {
+     "n": 1,
+     "accuracy": 1.0
+    },
+    "nl": {
+     "n": 298,
+     "accuracy": 0.5100671140939598
+    }
+   },
+   "by_lang_band": {
+    "en | not matched": {
+     "n": 1,
+     "accuracy": 1.0
+    },
+    "nl | 100–999": {
+     "n": 59,
+     "accuracy": 0.6610169491525424
+    },
+    "nl | 1k–9,999": {
+     "n": 154,
+     "accuracy": 0.4935064935064935
+    },
+    "nl | < 100": {
+     "n": 12,
+     "accuracy": 0.5833333333333334
+    },
+    "nl | not matched": {
+     "n": 3,
+     "accuracy": 0.6666666666666666
+    },
+    "nl | ≥ 10k": {
+     "n": 70,
+     "accuracy": 0.4
+    }
+   },
+   "by_lang_none_recall": {
+    "en": null,
+    "nl": 0.55
+   },
+   "by_lang_f1": {
+    "en": {
+     "COOKING_CREATION": {
+      "n_gold": 1,
+      "f1": 1.0
+     },
+     "CURE": {
+      "n_gold": 0,
+      "f1": 0.0
+     },
+     "INGESTION": {
+      "n_gold": 0,
+      "f1": 0.0
+     },
+     "PRESERVING": {
+      "n_gold": 0,
+      "f1": 0.0
+     },
+     "NONE": {
+      "n_gold": 0,
+      "f1": 0.0
+     }
+    },
+    "nl": {
+     "COOKING_CREATION": {
+      "n_gold": 64,
+      "f1": 0.5430463576158939
+     },
+     "CURE": {
+      "n_gold": 59,
+      "f1": 0.58
+     },
+     "INGESTION": {
+      "n_gold": 93,
+      "f1": 0.5810810810810811
+     },
+     "PRESERVING": {
+      "n_gold": 42,
+      "f1": 0.5573770491803278
+     },
+     "NONE": {
+      "n_gold": 40,
+      "f1": 0.3577235772357724
+     }
+    }
+   }
+  },
+  "pred_new__gold_old": {
+   "n": 1381,
+   "accuracy": 0.4822592324402607,
+   "gold_dist": {
+    "INGESTION": 475,
+    "CURE": 171,
+    "NONE": 40,
+    "COOKING_CREATION": 408,
+    "PRESERVING": 287
+   },
+   "pred_dist": {
+    "INGESTION": 102,
+    "CURE": 134,
+    "NONE": 106,
+    "COOKING_CREATION": 820,
+    "PRESERVING": 144,
+    "dropped": 75
+   },
+   "none_rate_pred": 0.07675597393193338,
+   "none_rate_gold": 0.02896451846488052,
+   "gold_none_recall": 0.55,
+   "confusion": {
+    "COOKING_CREATION": {
+     "COOKING_CREATION": 338,
+     "CURE": 13,
+     "INGESTION": 9,
+     "NONE": 12,
+     "PRESERVING": 5,
+     "dropped": 31
+    },
+    "CURE": {
+     "COOKING_CREATION": 40,
+     "CURE": 90,
+     "INGESTION": 4,
+     "NONE": 12,
+     "PRESERVING": 1,
+     "dropped": 24
+    },
+    "INGESTION": {
+     "COOKING_CREATION": 326,
+     "CURE": 26,
+     "INGESTION": 79,
+     "NONE": 39,
+     "PRESERVING": 0,
+     "dropped": 5
+    },
+    "NONE": {
+     "COOKING_CREATION": 6,
+     "CURE": 4,
+     "INGESTION": 5,
+     "NONE": 22,
+     "PRESERVING": 1,
+     "dropped": 2
+    },
+    "PRESERVING": {
+     "COOKING_CREATION": 110,
+     "CURE": 1,
+     "INGESTION": 5,
+     "NONE": 21,
+     "PRESERVING": 137,
+     "dropped": 13
+    }
+   },
+   "by_band": {
+    "100–999": {
+     "n": 141,
+     "accuracy": 0.5460992907801419
+    },
+    "1k–9,999": {
+     "n": 495,
+     "accuracy": 0.4909090909090909
+    },
+    "< 100": {
+     "n": 16,
+     "accuracy": 0.5
+    },
+    "not matched": {
+     "n": 439,
+     "accuracy": 0.44874715261959
+    },
+    "≥ 10k": {
+     "n": 290,
+     "accuracy": 0.4862068965517241
+    }
+   },
+   "by_group_band": {
+    "Dutch | 100–999": {
+     "n": 119,
+     "accuracy": 0.5042016806722689
+    },
+    "Dutch | 1k–9,999": {
+     "n": 299,
+     "accuracy": 0.43478260869565216
+    },
+    "Dutch | < 100": {
+     "n": 16,
+     "accuracy": 0.5
+    },
+    "Dutch | ≥ 10k": {
+     "n": 191,
+     "accuracy": 0.39790575916230364
+    },
+    "English (glossary) | 100–999": {
+     "n": 22,
+     "accuracy": 0.7727272727272727
+    },
+    "English (glossary) | 1k–9,999": {
+     "n": 196,
+     "accuracy": 0.576530612244898
+    },
+    "English (glossary) | ≥ 10k": {
+     "n": 99,
+     "accuracy": 0.6565656565656566
+    },
+    "not matched | not matched": {
+     "n": 439,
+     "accuracy": 0.44874715261959
+    }
+   },
+   "by_lang": {
+    "en": {
+     "n": 746,
+     "accuracy": 0.5683646112600537
+    },
+    "nl": {
+     "n": 635,
+     "accuracy": 0.38110236220472443
+    }
+   },
+   "by_lang_band": {
+    "en | 100–999": {
+     "n": 209,
+     "accuracy": 0.6172248803827751
+    },
+    "en | 1k–9,999": {
+     "n": 379,
+     "accuracy": 0.5883905013192612
+    },
+    "en | < 100": {
+     "n": 60,
+     "accuracy": 0.48333333333333334
+    },
+    "en | not matched": {
+     "n": 65,
+     "accuracy": 0.38461538461538464
+    },
+    "en | ≥ 10k": {
+     "n": 33,
+     "accuracy": 0.5454545454545454
+    },
+    "nl | 100–999": {
+     "n": 105,
+     "accuracy": 0.47619047619047616
+    },
+    "nl | 1k–9,999": {
+     "n": 249,
+     "accuracy": 0.40562248995983935
+    },
+    "nl | < 100": {
+     "n": 15,
+     "accuracy": 0.5333333333333333
+    },
+    "nl | not matched": {
+     "n": 123,
+     "accuracy": 0.2764227642276423
+    },
+    "nl | ≥ 10k": {
+     "n": 143,
+     "accuracy": 0.34265734265734266
+    }
+   },
+   "by_lang_none_recall": {
+    "en": null,
+    "nl": 0.55
+   },
+   "by_lang_f1": {
+    "en": {
+     "COOKING_CREATION": {
+      "n_gold": 265,
+      "f1": 0.6428571428571429
+     },
+     "CURE": {
+      "n_gold": 57,
+      "f1": 0.6833333333333335
+     },
+     "INGESTION": {
+      "n_gold": 197,
+      "f1": 0.2987551867219917
+     },
+     "PRESERVING": {
+      "n_gold": 227,
+      "f1": 0.6647058823529411
+     },
+     "NONE": {
+      "n_gold": 0,
+      "f1": 0.0
+     }
+    },
+    "nl": {
+     "COOKING_CREATION": {
+      "n_gold": 143,
+      "f1": 0.416
+     },
+     "CURE": {
+      "n_gold": 114,
+      "f1": 0.5297297297297298
+     },
+     "INGESTION": {
+      "n_gold": 278,
+      "f1": 0.255952380952381
+     },
+     "PRESERVING": {
+      "n_gold": 60,
+      "f1": 0.5274725274725275
+     },
+     "NONE": {
+      "n_gold": 40,
+      "f1": 0.3577235772357724
+     }
+    }
+   }
+  },
+  "pred_old__gold_old": {
+   "n": 299,
+   "accuracy": 0.5117056856187291,
+   "gold_dist": {
+    "INGESTION": 93,
+    "CURE": 59,
+    "NONE": 40,
+    "COOKING_CREATION": 65,
+    "PRESERVING": 42
+   },
+   "pred_dist": {
+    "INGESTION": 55,
+    "CURE": 41,
+    "NONE": 83,
+    "COOKING_CREATION": 88,
+    "PRESERVING": 19,
+    "dropped": 13
+   },
+   "none_rate_pred": 0.27759197324414714,
+   "none_rate_gold": 0.13377926421404682,
+   "gold_none_recall": 0.55,
+   "confusion": {
+    "COOKING_CREATION": {
+     "COOKING_CREATION": 42,
+     "CURE": 4,
+     "INGESTION": 3,
+     "NONE": 11,
+     "PRESERVING": 1,
+     "dropped": 4
+    },
+    "CURE": {
+     "COOKING_CREATION": 13,
+     "CURE": 29,
+     "INGESTION": 4,
+     "NONE": 9,
+     "PRESERVING": 0,
+     "dropped": 4
+    },
+    "INGESTION": {
+     "COOKING_CREATION": 11,
+     "CURE": 3,
+     "INGESTION": 43,
+     "NONE": 34,
+     "PRESERVING": 0,
+     "dropped": 2
+    },
+    "NONE": {
+     "COOKING_CREATION": 6,
+     "CURE": 4,
+     "INGESTION": 5,
+     "NONE": 22,
+     "PRESERVING": 1,
+     "dropped": 2
+    },
+    "PRESERVING": {
+     "COOKING_CREATION": 16,
+     "CURE": 1,
+     "INGESTION": 0,
+     "NONE": 7,
+     "PRESERVING": 17,
+     "dropped": 1
+    }
+   },
+   "by_band": {
+    "100–999": {
+     "n": 59,
+     "accuracy": 0.6610169491525424
+    },
+    "1k–9,999": {
+     "n": 155,
+     "accuracy": 0.4967741935483871
+    },
+    "< 100": {
+     "n": 12,
+     "accuracy": 0.5833333333333334
+    },
+    "not matched": {
+     "n": 3,
+     "accuracy": 0.6666666666666666
+    },
+    "≥ 10k": {
+     "n": 70,
+     "accuracy": 0.4
+    }
+   },
+   "by_group_band": {
+    "Dutch | 100–999": {
+     "n": 59,
+     "accuracy": 0.6610169491525424
+    },
+    "Dutch | 1k–9,999": {
+     "n": 155,
+     "accuracy": 0.4967741935483871
+    },
+    "Dutch | < 100": {
+     "n": 12,
+     "accuracy": 0.5833333333333334
+    },
+    "Dutch | ≥ 10k": {
+     "n": 70,
+     "accuracy": 0.4
+    },
+    "not matched | not matched": {
+     "n": 3,
+     "accuracy": 0.6666666666666666
+    }
+   },
+   "by_lang": {
+    "en": {
+     "n": 1,
+     "accuracy": 1.0
+    },
+    "nl": {
+     "n": 298,
+     "accuracy": 0.5100671140939598
+    }
+   },
+   "by_lang_band": {
+    "en | not matched": {
+     "n": 1,
+     "accuracy": 1.0
+    },
+    "nl | 100–999": {
+     "n": 59,
+     "accuracy": 0.6610169491525424
+    },
+    "nl | 1k–9,999": {
+     "n": 154,
+     "accuracy": 0.4935064935064935
+    },
+    "nl | < 100": {
+     "n": 12,
+     "accuracy": 0.5833333333333334
+    },
+    "nl | not matched": {
+     "n": 3,
+     "accuracy": 0.6666666666666666
+    },
+    "nl | ≥ 10k": {
+     "n": 70,
+     "accuracy": 0.4
+    }
+   },
+   "by_lang_none_recall": {
+    "en": null,
+    "nl": 0.55
+   },
+   "by_lang_f1": {
+    "en": {
+     "COOKING_CREATION": {
+      "n_gold": 1,
+      "f1": 1.0
+     },
+     "CURE": {
+      "n_gold": 0,
+      "f1": 0.0
+     },
+     "INGESTION": {
+      "n_gold": 0,
+      "f1": 0.0
+     },
+     "PRESERVING": {
+      "n_gold": 0,
+      "f1": 0.0
+     },
+     "NONE": {
+      "n_gold": 0,
+      "f1": 0.0
+     }
+    },
+    "nl": {
+     "COOKING_CREATION": {
+      "n_gold": 64,
+      "f1": 0.5430463576158939
+     },
+     "CURE": {
+      "n_gold": 59,
+      "f1": 0.58
+     },
+     "INGESTION": {
+      "n_gold": 93,
+      "f1": 0.5810810810810811
+     },
+     "PRESERVING": {
+      "n_gold": 42,
+      "f1": 0.5573770491803278
+     },
+     "NONE": {
+      "n_gold": 40,
+      "f1": 0.3577235772357724
+     }
+    }
+   }
+  }
+ },
+ "lookup_routes": {
+  "exact": 573,
+  "compound head": 19,
+  "not matched": 439,
+  "spelling key": 3,
+  "english glossary": 317,
+  "plural": 30
+ },
+ "unmatched_top": [
+  [
+   "food",
+   19
+  ],
+  [
+   "tomatoes",
+   17
+  ],
+  [
+   "van",
+   9
+  ],
+  [
+   "onion",
+   8
+  ],
+  [
+   "bake",
+   8
+  ],
+  [
+   "vegetable",
+   8
+  ],
+  [
+   "parsley",
+   7
+  ],
+  [
+   "chicken",
+   7
+  ],
+  [
+   "tomato",
+   7
+  ],
+  [
+   "egg",
+   6
+  ],
+  [
+   "cook",
+   6
+  ],
+  [
+   "jelly",
+   6
+  ],
+  [
+   "onions",
+   6
+  ],
+  [
+   "foods",
+   6
+  ],
+  [
+   "soop",
+   5
+  ],
+  [
+   "stock",
+   5
+  ],
+  [
+   "roast",
+   5
+  ],
+  [
+   "bananas",
+   5
+  ],
+  [
+   "blackberry",
+   5
+  ],
+  [
+   "mace",
+   4
+  ],
+  [
+   "crumbs",
+   4
+  ],
+  [
+   "drying",
+   4
+  ],
+  [
+   "extract",
+   4
+  ],
+  [
+   "veal",
+   3
+  ],
+  [
+   "ragoo",
+   3
+  ],
+  [
+   "cloves",
+   3
+  ],
+  [
+   "pulp",
+   3
+  ],
+  [
+   "maccaroons",
+   3
+  ],
+  [
+   "eggs",
+   3
+  ],
+  [
+   "vanilla",
+   3
+  ],
+  [
+   "grapes",
+   3
+  ],
+  [
+   "banana",
+   3
+  ],
+  [
+   "tomaten",
+   3
+  ],
+  [
+   "afziedsel",
+   3
+  ],
+  [
+   "lobster",
+   2
+  ],
+  [
+   "broth",
+   2
+  ],
+  [
+   "claret",
+   2
+  ],
+  [
+   "steaks",
+   2
+  ],
+  [
+   "chickens",
+   2
+  ],
+  [
+   "celery",
+   2
+  ]
+ ]
+}

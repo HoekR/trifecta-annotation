@@ -1,0 +1,8 @@
+17:26 reporter on: 0 of 1674 rows present, report every 60 min
+17:27 reporter on: 0 of 1674 rows present, report every 60 min
+18:27 run started: 474 of 1674 rows; speed and finish time from the next report
+19:27 1424 of 1674 rows (85%), 3.8 s/row, done ~Fri 19:42, 1 error rows
+19:27   machine: ollama: qwen2.5-coder:latest; memory free 42%
+20:27 1674 of 1674 rows (100%), 6.0 s/row, done ~Fri 20:27, 1 error rows
+20:27   machine: ollama: nothing loaded; memory free 78%
+20:27 run ended: 1674 of 1674 rows, 1 error rows

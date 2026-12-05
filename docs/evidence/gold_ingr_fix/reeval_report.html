@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gold re-eval after the ingredient repair (5 Dec 2026)</title>
+<style>
+:root{--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--bar:#2f6fb0;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--bar:#6ea8e0;--bg:#0d1117}}
+body{font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);max-width:920px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;margin:.6rem 0}td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-weight:600}
+.bar{display:inline-block;height:9px;background:var(--bar);border-radius:0 4px 4px 0;vertical-align:middle;margin-left:6px}
+.note{color:var(--muted);font-size:.9rem}.hl{font-weight:600}
+</style></head><body>
+<h1>Gold re-eval after the ingredient repair</h1>
+<p class="note">Run on Friday 4 Dec, 17:27–19:44: qwen2.5-coder, the full cascade on all 1,674 gold rows, without the keep/drop sieve.
+Scripts: <code>scripts/run_gold_reeval.sh</code> and <code>scripts/gold_reeval_report.py</code>. Numbers: <code>reeval_numbers.json</code>.
+Background: <code>plans/steps/GOLD_INGR_FIX.md</code>.</p>
+
+<h2>1. What the repair does to the score (same predictions, gold before vs after)</h2>
+<table>
+<tr><th>new predictions, 1,674 rows</th><th>against old gold</th><th>against repaired gold</th></tr>
+<tr><td class="hl">Step B accuracy</td><td>0.51</td><td class="hl">0.68</td></tr>
+<tr><td>F1 COOKING_CREATION</td><td>0.56</td><td>0.78</td></tr>
+<tr><td>F1 INGESTION</td><td>0.28</td><td>0.54</td></tr>
+<tr><td>F1 CURE</td><td>0.64</td><td>0.67</td></tr>
+<tr><td>F1 PRESERVING</td><td>0.66</td><td>0.66</td></tr>
+<tr><td>F1 NONE</td><td>0.31</td><td>0.21</td></tr>
+<tr><td>Step C role filling (micro)</td><td>0.15</td><td>0.21</td></tr>
+</table>
+<p>The model hadn't been failing on these rows. The gold was wrong. Ingredient rows labelled as eating
+were scored as errors whenever the model said COOKING_CREATION. The rise is entirely in COOKING_CREATION and INGESTION,
+the two frames the repair touched. CURE and PRESERVING are unchanged.
+NONE drops because the repaired gold contains 111 NONE rows instead of 40, and the model hardly ever says NONE (see 3).</p>
+
+<h2>2. Published evals unaffected (confirmed)</h2>
+<ul>
+<li>The old eval set (451 rows) contains no INCEpTION rows. The old predictions score <b>0.535 against both
+the old and the repaired gold</b>.</li>
+<li>Reproducibility: on those 451 rows the new run gives <b>identical Step B output (451/451)</b> and identical
+Step C output on 365 of them. There is no response cache, so qwen at temperature 0 is deterministic for frame choice.</li>
+<li>So all of the movement comes from the 1,223 INCEpTION and other new rows, which are evaluated here for the first time
+(Step B 0.68 on the 1,082 matched rows that are not in the old set).</li>
+</ul>
+
+<h2>3. What is still wrong (repaired gold, 1,381 matched rows)</h2>
+<table>
+<tr><th>gold ↓ / predicted →</th><th>COOK</th><th>CURE</th><th>INGEST</th><th>PRES</th><th>NONE</th><th>dropped</th><th>correct</th></tr>
+<tr><td>COOKING_CREATION (630)</td><td class="hl">554</td><td>15</td><td>11</td><td>5</td><td>12</td><td>33</td><td>88%<span class="bar" style="width:88px"></span></td></tr>
+<tr><td>CURE (177)</td><td>40</td><td class="hl">96</td><td>4</td><td>1</td><td>12</td><td>24</td><td>54%<span class="bar" style="width:54px"></span></td></tr>
+<tr><td>INGESTION (176)</td><td>43</td><td>18</td><td class="hl">75</td><td>0</td><td>38</td><td>2</td><td>43%<span class="bar" style="width:43px"></span></td></tr>
+<tr><td>PRESERVING (287)</td><td>110</td><td>1</td><td>5</td><td class="hl">137</td><td>21</td><td>13</td><td>48%<span class="bar" style="width:48px"></span></td></tr>
+<tr><td>NONE (111)</td><td>73</td><td>4</td><td>7</td><td>1</td><td class="hl">23</td><td>3</td><td>21%<span class="bar" style="width:21px"></span></td></tr>
+</table>
+<ul>
+<li><b>COOKING_CREATION absorbs the rest.</b> The model predicts it 820 times against 630 in gold. This includes 110 of 287 PRESERVING rows,
+which is the known frame overlap (preserving is a kind of making), and 73 of 111 NONE rows.</li>
+<li><b>NONE is rarely recognised</b> (21%). It is the same over-framing seen in the relabelling, where qwen said NONE 0 times
+out of 383. Without the sieve, Step B always tries to find a frame.</li>
+<li><b>INGESTION → NONE (38)</b>: eating is missed in short or indirect phrasing. This is the one place where the model is too cautious.</li>
+<li>75 rows were dropped at Step A (food entity check). 33 of them are COOKING_CREATION in gold.</li>
+</ul>
+
+<h2>4. Accuracy by word frequency</h2>
+<p class="note">Each target word is looked up with the pipeline's own tools, in this order: alias index, historical-Dutch normaliser, spelling key,
+Dutch plurals (<i>tomaten → tomaat</i>, <i>eieren → ei</i>), English–Dutch glossary, compound head. The frequency is
+the corpus count of the matched thesaurus entry (<code>foodstuff_occurrence_overview</code>). For English words it is the
+frequency of the Dutch concept. 942 of 1,381 rows are matched. Before, through the gold column, only 91 were.</p>
+<table>
+<tr><th>Step B accuracy (n)</th><th>&lt; 100</th><th>100–999</th><th>1k–9,999</th><th>≥ 10k</th></tr>
+<tr><td>Dutch targets, repaired gold</td><td>0.50 (16)</td><td>0.68 (119)</td><td>0.59 (299)</td><td>0.58 (191)</td></tr>
+<tr><td>Dutch targets, old gold</td><td>0.50 (16)</td><td>0.50 (119)</td><td>0.43 (299)</td><td>0.40 (191)</td></tr>
+<tr><td>English targets, repaired gold</td><td>–</td><td>0.86 (22)</td><td>0.80 (196)</td><td>0.77 (99)</td></tr>
+<tr><td>not matched (439), repaired gold</td><td colspan="4" style="text-align:left">0.59</td></tr>
+</table>
+<ul>
+<li><b>The gold has almost no rare words:</b> only 16 rows fall below 100 corpus occurrences. So <b>the gold can't measure long-tail
+performance</b>, whatever the lookup. That needs its own sample (the hidden entries from <code>LONG_TAIL.md</code> step 1 are one).</li>
+<li>Among the frequencies that are present, there's no gradient: the most frequent words are not scored better.</li>
+<li>English targets score about 0.2 higher. This may be partly a model-on-model effect, because their repaired labels come from the Opus relabelling.</li>
+<li>Not matched: English words missing from the glossary (<i>tomato(es), onion, chicken, egg, parsley</i>), verbs as targets
+(<i>bake, cook, roast, drying</i>), generic words (<i>food, vegetable</i>) and function words (<i>van</i>, 9 rows: an annotation
+leftover).</li>
+</ul>
+
+<h2>5. By language (added 5 Dec)</h2>
+<table>
+<tr><th>repaired gold</th><th>rows</th><th>Step B accuracy</th><th>NONE recall</th><th>against old gold</th></tr>
+<tr><td>English</td><td>746</td><td>0.70</td><td>0.03</td><td>0.57</td></tr>
+<tr><td>Dutch</td><td>635</td><td>0.57</td><td>0.27</td><td>0.38</td></tr>
+</table>
+<p>The old eval set had a single English row, so the published gold scores were Dutch-only. With English frequencies from
+the Trifecta-event vocabulary, English words with &lt; 100 mentions score 0.58 (60 rows) against 0.75 for 100–9,999: a
+frequency effect that the Dutch side is too thin to show (15 rows). The scales differ per language, so compare within a language only.
+Plan: <code>plans/steps/TWO_SIDED_VOCAB.md</code>.</p>
+
+<h2>6. Not answered by this run</h2>
+<ul>
+<li><b>Step C</b> remains weak (0.21 micro, 0.25 soft). Part of its gold (roles) now comes from the Opus relabelling, so
+it's partly a model-on-model comparison for the INCEpTION rows.</li>
+<li>The 34 rows where the two agents disagreed still carry their old label (<code>decisions.csv</code>, column <code>rik_frame</code>).</li>
+</ul>
+</body></html>

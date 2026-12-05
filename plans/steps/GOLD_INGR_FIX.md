@@ -51,10 +51,29 @@ Tests: `tests/test_inception_tsv_ingr.py` (5); full suite 366 passed after fix 1
 
 ## Not yet redone (stale until rerun)
 
-- Every evaluation on the gold set: INGESTION and COOKING_CREATION scores (e.g. per-frame F1 in
-  `docs/ANNOTATION_STRATEGY.md`) were measured on the old labels and short contexts. Rebuild
-  `gold_eval_inputs` (`scripts/rebuild_gold_eval_inputs.py`) and re-predict before comparing.
+- **Correction (4 Dec, evening):** the published gold evals are *not* affected. The October eval inputs (451
+  rows) contain **no INCEpTION rows** (0 of the 299 rows whose gold frame changed), and the July baseline (157 rows,
+  INGESTION F1 0.83) predates them. The earlier claim here and in `LONG_TAIL.md` ("INGESTION F1 measured largely on
+  ingredient rows") was wrong. What used the INCEpTION rows directly: GijsBERT Step B training/dev, the Step C span
+  export, the IAA-agreed gold.
+- The weekend re-eval (`scripts/run_gold_reeval.sh`, no keep/drop sieve) is the first eval on all 1,674 gold rows,
+  INCEpTION included. The comparison that isolates the repair: the same new predictions against new vs old gold
+  (`scripts/gold_reeval_report.py`).
 - Other products of the old import: `inception_annotations*.jsonl` silver (GijsBERT Step B training),
   `inception_nl_v2_iaa_agreed_gold.csv` / `inception_en_iaa_agreed_gold.csv` (Step C span export), BIO export.
 - The DVC mirror of the gold CSV was already stale before this fix (changed 1 Dec); re-sync after Rik's check
   (`python -m data_io sync-mirrors`).
+
+## Weekend re-eval result (run 4 Dec 17:27–19:44; `docs/evidence/gold_ingr_fix/reeval_report.html`)
+
+- Same new predictions (1,674 rows): Step B **0.51 against old gold → 0.68 against repaired gold**; F1
+  COOKING_CREATION 0.56 → 0.78, INGESTION 0.28 → 0.54; CURE/PRESERVING unchanged. Step C micro 0.15 → 0.21.
+- Published evals unaffected, confirmed: old predictions 0.535 against both golds; the new run reproduces Step B
+  on those 451 rows exactly (451/451, no cache: qwen at temperature 0 is deterministic for frame choice).
+- Remaining errors: COOKING_CREATION over-predicted (820 vs 630), absorbing 110/287 PRESERVING and 73/111 NONE;
+  NONE recall 0.21 (over-framing); INGESTION → NONE 38; 75 rows dropped at Step A.
+- By frequency (lookup via the pipeline's own tools: alias index, normaliser, spelling key, Dutch plurals, English
+  glossary, compound head; 942/1,381 rows matched vs 91 via the gold column): **the gold has only 16 rows below 100
+  corpus occurrences, so it cannot measure long-tail performance.** No gradient over the bands that are present
+  (Dutch 0.58–0.68); English targets ~0.2 higher (partly model-on-model). Unmatched: English words missing from the
+  glossary (tomato, onion, chicken, egg), verb targets, generic words, 9 rows with target *van*.

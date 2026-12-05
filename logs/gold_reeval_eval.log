@@ -1,0 +1,1604 @@
+===== gold=trifecta_gold  predictions=gold_predictions_post_ingr_fix =====
+{
+  "total": 1674,
+  "step_a_entity_accuracy": 0.8990442054958184,
+  "step_a_metaphor_accuracy": 0.9217443249701314,
+  "step_b_accuracy": 0.6776416539050536,
+  "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.675609756097561,
+    "CURE": 0.7164179104477612,
+    "INGESTION": 0.7352941176470589,
+    "NONE": 0.2169811320754717,
+    "PRESERVING": 0.9513888888888888
+  },
+  "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.9279731993299832,
+    "CURE": 0.6274509803921569,
+    "INGESTION": 0.43103448275862066,
+    "NONE": 0.21296296296296297,
+    "PRESERVING": 0.5
+  },
+  "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.7819336626676077,
+    "CURE": 0.6689895470383276,
+    "INGESTION": 0.5434782608695653,
+    "NONE": 0.2149532710280374,
+    "PRESERVING": 0.6555023923444976
+  },
+  "dropout_agreement": 0.9002389486260454,
+  "by_text_regime": {
+    "LITERARY": {
+      "accuracy": 0.6461538461538462,
+      "count": 65.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.2727272727272727,
+        "CURE": 0.5,
+        "INGESTION": 0.9259259259259259,
+        "NONE": 0.52,
+        "PRESERVING": 0.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 1.0,
+        "CURE": 0.5,
+        "INGESTION": 0.5952380952380952,
+        "NONE": 0.7647058823529411,
+        "PRESERVING": 0.0
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.42857142857142855,
+        "CURE": 0.5,
+        "INGESTION": 0.7246376811594204,
+        "NONE": 0.6190476190476191,
+        "PRESERVING": 0.0
+      }
+    },
+    "UNKNOWN": {
+      "accuracy": 0.7200791295746786,
+      "count": 1011.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.7166900420757363,
+        "CURE": 0.7162162162162162,
+        "INGESTION": 0.6885245901639344,
+        "NONE": 0.02631578947368421,
+        "PRESERVING": 0.968
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.9515828677839852,
+        "CURE": 0.8153846153846154,
+        "INGESTION": 0.4117647058823529,
+        "NONE": 0.014084507042253521,
+        "PRESERVING": 0.5127118644067796
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.8176000000000001,
+        "CURE": 0.762589928057554,
+        "INGESTION": 0.5153374233128833,
+        "NONE": 0.018348623853211007,
+        "PRESERVING": 0.6703601108033241
+      }
+    },
+    "MEDICAL": {
+      "accuracy": 0.5227272727272727,
+      "count": 44.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.38095238095238093,
+        "CURE": 0.7272727272727273,
+        "INGESTION": 0.5,
+        "NONE": 0.3333333333333333,
+        "PRESERVING": 1.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7272727272727273,
+        "CURE": 0.5,
+        "INGESTION": 0.2,
+        "NONE": 0.4,
+        "PRESERVING": 0.5714285714285714
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5,
+        "CURE": 0.5925925925925926,
+        "INGESTION": 0.28571428571428575,
+        "NONE": 0.3636363636363636,
+        "PRESERVING": 0.7272727272727273
+      }
+    },
+    "RECIPE_PRACTICE": {
+      "accuracy": 0.4906832298136646,
+      "count": 161.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.4305555555555556,
+        "CURE": 0.7391304347826086,
+        "INGESTION": 0.0,
+        "NONE": 0.07692307692307693,
+        "PRESERVING": 0.8
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7209302325581395,
+        "CURE": 0.4927536231884058,
+        "INGESTION": 0.0,
+        "NONE": 0.2857142857142857,
+        "PRESERVING": 0.4
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5391304347826087,
+        "CURE": 0.591304347826087,
+        "INGESTION": 0.0,
+        "NONE": 0.12121212121212123,
+        "PRESERVING": 0.5333333333333333
+      }
+    },
+    "SCIENTIFIC": {
+      "accuracy": 0.0,
+      "count": 1.0,
+      "per_frame_precision": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_recall": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_f1": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      }
+    },
+    "ADMIN_TRADE": {
+      "accuracy": 0.5,
+      "count": 2.0,
+      "per_frame_precision": {
+        "INGESTION": 0.0,
+        "NONE": 1.0
+      },
+      "per_frame_recall": {
+        "INGESTION": 0.0,
+        "NONE": 0.5
+      },
+      "per_frame_f1": {
+        "INGESTION": 0.0,
+        "NONE": 0.6666666666666666
+      }
+    },
+    "TRAVEL": {
+      "accuracy": 0.5454545454545454,
+      "count": 22.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.7777777777777778,
+        "NONE": 0.4
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.5833333333333334,
+        "NONE": 0.6666666666666666
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.6666666666666666,
+        "NONE": 0.5
+      }
+    }
+  },
+  "by_century": {
+    "unknown": {
+      "accuracy": 0.6776416539050536,
+      "count": 1306.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.675609756097561,
+        "CURE": 0.7164179104477612,
+        "INGESTION": 0.7352941176470589,
+        "NONE": 0.2169811320754717,
+        "PRESERVING": 0.9513888888888888
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.9279731993299832,
+        "CURE": 0.6274509803921569,
+        "INGESTION": 0.43103448275862066,
+        "NONE": 0.21296296296296297,
+        "PRESERVING": 0.5
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.7819336626676077,
+        "CURE": 0.6689895470383276,
+        "INGESTION": 0.5434782608695653,
+        "NONE": 0.2149532710280374,
+        "PRESERVING": 0.6555023923444976
+      }
+    }
+  },
+  "step_c_gold_rows": 778,
+  "step_c_comparable_rows": 778,
+  "step_c_joint_accuracy": 0.019280205655526992,
+  "step_c_micro_accuracy": 0.20891924467657694,
+  "step_c_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.27208480565371024,
+    "COOKING_CREATION_Method": 0.1413427561837456,
+    "COOKING_CREATION_Process": 0.26855123674911663,
+    "CURE_Affliction": 0.1565217391304348,
+    "CURE_Food_Treatment": 0.06086956521739131,
+    "INGESTION_Context": 0.3111111111111111,
+    "INGESTION_Food_Patient": 0.18518518518518517,
+    "INGESTION_Ingestor": 0.2740740740740741,
+    "INGESTION_Manner": 0.2074074074074074,
+    "INGESTION_Purpose": 0.37777777777777777,
+    "PR_Food_Patient": 0.17142857142857143,
+    "PR_Medium": 0.2571428571428571,
+    "PR_Technique": 0.05714285714285714
+  },
+  "step_c_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 77,
+      "n": 283
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 40,
+      "n": 283
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 76,
+      "n": 283
+    },
+    "CURE_Affliction": {
+      "hits": 18,
+      "n": 115
+    },
+    "CURE_Food_Treatment": {
+      "hits": 7,
+      "n": 115
+    },
+    "INGESTION_Context": {
+      "hits": 42,
+      "n": 135
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 25,
+      "n": 135
+    },
+    "INGESTION_Ingestor": {
+      "hits": 37,
+      "n": 135
+    },
+    "INGESTION_Manner": {
+      "hits": 28,
+      "n": 135
+    },
+    "INGESTION_Purpose": {
+      "hits": 51,
+      "n": 135
+    },
+    "PR_Food_Patient": {
+      "hits": 42,
+      "n": 245
+    },
+    "PR_Medium": {
+      "hits": 63,
+      "n": 245
+    },
+    "PR_Technique": {
+      "hits": 14,
+      "n": 245
+    }
+  },
+  "step_c_by_frame": {
+    "INGESTION": {
+      "comparable": 135,
+      "joint_accuracy": 0.037037037037037035,
+      "micro_accuracy": 0.27111111111111114
+    },
+    "COOKING_CREATION": {
+      "comparable": 283,
+      "joint_accuracy": 0.007067137809187279,
+      "micro_accuracy": 0.22732626619552415
+    },
+    "CURE": {
+      "comparable": 115,
+      "joint_accuracy": 0.02608695652173913,
+      "micro_accuracy": 0.10869565217391304
+    },
+    "PRESERVING": {
+      "comparable": 245,
+      "joint_accuracy": 0.02040816326530612,
+      "micro_accuracy": 0.1619047619047619
+    }
+  },
+  "step_c_soft_joint_accuracy": 0.03598971722365039,
+  "step_c_soft_micro_accuracy": 0.2511048613901165,
+  "step_c_soft_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.40636042402826855,
+    "COOKING_CREATION_Method": 0.17667844522968199,
+    "COOKING_CREATION_Process": 0.34275618374558303,
+    "CURE_Affliction": 0.21739130434782608,
+    "CURE_Food_Treatment": 0.09565217391304348,
+    "INGESTION_Context": 0.3111111111111111,
+    "INGESTION_Food_Patient": 0.2740740740740741,
+    "INGESTION_Ingestor": 0.2814814814814815,
+    "INGESTION_Manner": 0.21481481481481482,
+    "INGESTION_Purpose": 0.37777777777777777,
+    "PR_Food_Patient": 0.17959183673469387,
+    "PR_Medium": 0.2857142857142857,
+    "PR_Technique": 0.0653061224489796
+  },
+  "step_c_soft_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 115,
+      "n": 283
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 50,
+      "n": 283
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 97,
+      "n": 283
+    },
+    "CURE_Affliction": {
+      "hits": 25,
+      "n": 115
+    },
+    "CURE_Food_Treatment": {
+      "hits": 11,
+      "n": 115
+    },
+    "INGESTION_Context": {
+      "hits": 42,
+      "n": 135
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 37,
+      "n": 135
+    },
+    "INGESTION_Ingestor": {
+      "hits": 38,
+      "n": 135
+    },
+    "INGESTION_Manner": {
+      "hits": 29,
+      "n": 135
+    },
+    "INGESTION_Purpose": {
+      "hits": 51,
+      "n": 135
+    },
+    "PR_Food_Patient": {
+      "hits": 44,
+      "n": 245
+    },
+    "PR_Medium": {
+      "hits": 70,
+      "n": 245
+    },
+    "PR_Technique": {
+      "hits": 16,
+      "n": 245
+    }
+  },
+  "step_c_soft_by_frame": {
+    "INGESTION": {
+      "comparable": 135,
+      "joint_accuracy": 0.05185185185185185,
+      "micro_accuracy": 0.29185185185185186
+    },
+    "COOKING_CREATION": {
+      "comparable": 283,
+      "joint_accuracy": 0.028268551236749116,
+      "micro_accuracy": 0.30859835100117783
+    },
+    "CURE": {
+      "comparable": 115,
+      "joint_accuracy": 0.06086956521739131,
+      "micro_accuracy": 0.1565217391304348
+    },
+    "PRESERVING": {
+      "comparable": 245,
+      "joint_accuracy": 0.024489795918367346,
+      "micro_accuracy": 0.17687074829931973
+    }
+  }
+}Report: /Volumes/Extreme SSD/scratch/trifecta/eval/report.md
+
+===== gold=trifecta_gold  predictions=gold_predictions_pre_ingr_fix =====
+{
+  "total": 451,
+  "step_a_entity_accuracy": 0.7627494456762749,
+  "step_a_metaphor_accuracy": 0.7915742793791575,
+  "step_b_accuracy": 0.534965034965035,
+  "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.4772727272727273,
+    "CURE": 0.7073170731707317,
+    "INGESTION": 0.7818181818181819,
+    "NONE": 0.26506024096385544,
+    "PRESERVING": 0.8947368421052632
+  },
+  "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.6885245901639344,
+    "CURE": 0.5272727272727272,
+    "INGESTION": 0.4725274725274725,
+    "NONE": 0.5789473684210527,
+    "PRESERVING": 0.4146341463414634
+  },
+  "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.5637583892617449,
+    "CURE": 0.6041666666666666,
+    "INGESTION": 0.589041095890411,
+    "NONE": 0.36363636363636365,
+    "PRESERVING": 0.5666666666666667
+  },
+  "dropout_agreement": 0.7671840354767184,
+  "by_text_regime": {
+    "LITERARY": {
+      "accuracy": 0.6461538461538462,
+      "count": 65.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.2727272727272727,
+        "CURE": 0.5,
+        "INGESTION": 0.9259259259259259,
+        "NONE": 0.52,
+        "PRESERVING": 0.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 1.0,
+        "CURE": 0.5,
+        "INGESTION": 0.5952380952380952,
+        "NONE": 0.7647058823529411,
+        "PRESERVING": 0.0
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.42857142857142855,
+        "CURE": 0.5,
+        "INGESTION": 0.7246376811594204,
+        "NONE": 0.6190476190476191,
+        "PRESERVING": 0.0
+      }
+    },
+    "UNKNOWN": {
+      "accuracy": 0.45454545454545453,
+      "count": 44.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.7142857142857143,
+        "CURE": 0.5714285714285714,
+        "INGESTION": 0.7142857142857143,
+        "NONE": 0.0,
+        "PRESERVING": 1.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.5555555555555556,
+        "CURE": 0.6666666666666666,
+        "INGESTION": 0.4,
+        "NONE": 0.0,
+        "PRESERVING": 0.3333333333333333
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.6250000000000001,
+        "CURE": 0.6153846153846153,
+        "INGESTION": 0.5128205128205129,
+        "NONE": 0.0,
+        "PRESERVING": 0.5
+      }
+    },
+    "MEDICAL": {
+      "accuracy": 0.5227272727272727,
+      "count": 44.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.38095238095238093,
+        "CURE": 0.7272727272727273,
+        "INGESTION": 0.5,
+        "NONE": 0.3333333333333333,
+        "PRESERVING": 1.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7272727272727273,
+        "CURE": 0.5,
+        "INGESTION": 0.2,
+        "NONE": 0.4,
+        "PRESERVING": 0.5714285714285714
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5,
+        "CURE": 0.5925925925925926,
+        "INGESTION": 0.28571428571428575,
+        "NONE": 0.3636363636363636,
+        "PRESERVING": 0.7272727272727273
+      }
+    },
+    "RECIPE_PRACTICE": {
+      "accuracy": 0.5092592592592593,
+      "count": 108.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.5434782608695652,
+        "CURE": 0.8,
+        "INGESTION": 0.0,
+        "NONE": 0.07692307692307693,
+        "PRESERVING": 0.8571428571428571
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7142857142857143,
+        "CURE": 0.5333333333333333,
+        "INGESTION": 0.0,
+        "NONE": 0.2857142857142857,
+        "PRESERVING": 0.4
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.617283950617284,
+        "CURE": 0.64,
+        "INGESTION": 0.0,
+        "NONE": 0.12121212121212123,
+        "PRESERVING": 0.5454545454545455
+      }
+    },
+    "SCIENTIFIC": {
+      "accuracy": 0.0,
+      "count": 1.0,
+      "per_frame_precision": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_recall": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_f1": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      }
+    },
+    "ADMIN_TRADE": {
+      "accuracy": 0.5,
+      "count": 2.0,
+      "per_frame_precision": {
+        "INGESTION": 0.0,
+        "NONE": 1.0
+      },
+      "per_frame_recall": {
+        "INGESTION": 0.0,
+        "NONE": 0.5
+      },
+      "per_frame_f1": {
+        "INGESTION": 0.0,
+        "NONE": 0.6666666666666666
+      }
+    },
+    "TRAVEL": {
+      "accuracy": 0.5454545454545454,
+      "count": 22.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.7777777777777778,
+        "NONE": 0.4
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.5833333333333334,
+        "NONE": 0.6666666666666666
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.6666666666666666,
+        "NONE": 0.5
+      }
+    }
+  },
+  "by_century": {
+    "unknown": {
+      "accuracy": 0.534965034965035,
+      "count": 286.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.4772727272727273,
+        "CURE": 0.7073170731707317,
+        "INGESTION": 0.7818181818181819,
+        "NONE": 0.26506024096385544,
+        "PRESERVING": 0.8947368421052632
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.6885245901639344,
+        "CURE": 0.5272727272727272,
+        "INGESTION": 0.4725274725274725,
+        "NONE": 0.5789473684210527,
+        "PRESERVING": 0.4146341463414634
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5637583892617449,
+        "CURE": 0.6041666666666666,
+        "INGESTION": 0.589041095890411,
+        "NONE": 0.36363636363636365,
+        "PRESERVING": 0.5666666666666667
+      }
+    }
+  },
+  "step_c_gold_rows": 190,
+  "step_c_comparable_rows": 190,
+  "step_c_joint_accuracy": 0.06315789473684211,
+  "step_c_micro_accuracy": 0.2255054432348367,
+  "step_c_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.18421052631578946,
+    "COOKING_CREATION_Method": 0.05263157894736842,
+    "COOKING_CREATION_Process": 0.3157894736842105,
+    "CURE_Affliction": 0.17543859649122806,
+    "CURE_Food_Treatment": 0.10526315789473684,
+    "INGESTION_Context": 0.18461538461538463,
+    "INGESTION_Food_Patient": 0.26153846153846155,
+    "INGESTION_Ingestor": 0.2,
+    "INGESTION_Manner": 0.23076923076923078,
+    "INGESTION_Purpose": 0.4461538461538462,
+    "PR_Food_Patient": 0.13333333333333333,
+    "PR_Medium": 0.3333333333333333,
+    "PR_Technique": 0.26666666666666666
+  },
+  "step_c_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 7,
+      "n": 38
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 2,
+      "n": 38
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 12,
+      "n": 38
+    },
+    "CURE_Affliction": {
+      "hits": 10,
+      "n": 57
+    },
+    "CURE_Food_Treatment": {
+      "hits": 6,
+      "n": 57
+    },
+    "INGESTION_Context": {
+      "hits": 12,
+      "n": 65
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 17,
+      "n": 65
+    },
+    "INGESTION_Ingestor": {
+      "hits": 13,
+      "n": 65
+    },
+    "INGESTION_Manner": {
+      "hits": 15,
+      "n": 65
+    },
+    "INGESTION_Purpose": {
+      "hits": 29,
+      "n": 65
+    },
+    "PR_Food_Patient": {
+      "hits": 4,
+      "n": 30
+    },
+    "PR_Medium": {
+      "hits": 10,
+      "n": 30
+    },
+    "PR_Technique": {
+      "hits": 8,
+      "n": 30
+    }
+  },
+  "step_c_by_frame": {
+    "INGESTION": {
+      "comparable": 65,
+      "joint_accuracy": 0.06153846153846154,
+      "micro_accuracy": 0.26461538461538464
+    },
+    "COOKING_CREATION": {
+      "comparable": 38,
+      "joint_accuracy": 0.0,
+      "micro_accuracy": 0.18421052631578946
+    },
+    "CURE": {
+      "comparable": 57,
+      "joint_accuracy": 0.07017543859649122,
+      "micro_accuracy": 0.14035087719298245
+    },
+    "PRESERVING": {
+      "comparable": 30,
+      "joint_accuracy": 0.13333333333333333,
+      "micro_accuracy": 0.24444444444444444
+    }
+  },
+  "step_c_soft_joint_accuracy": 0.07894736842105263,
+  "step_c_soft_micro_accuracy": 0.25038880248833595,
+  "step_c_soft_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.21052631578947367,
+    "COOKING_CREATION_Method": 0.13157894736842105,
+    "COOKING_CREATION_Process": 0.3684210526315789,
+    "CURE_Affliction": 0.19298245614035087,
+    "CURE_Food_Treatment": 0.10526315789473684,
+    "INGESTION_Context": 0.18461538461538463,
+    "INGESTION_Food_Patient": 0.35384615384615387,
+    "INGESTION_Ingestor": 0.2,
+    "INGESTION_Manner": 0.24615384615384617,
+    "INGESTION_Purpose": 0.4461538461538462,
+    "PR_Food_Patient": 0.16666666666666666,
+    "PR_Medium": 0.36666666666666664,
+    "PR_Technique": 0.26666666666666666
+  },
+  "step_c_soft_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 8,
+      "n": 38
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 5,
+      "n": 38
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 14,
+      "n": 38
+    },
+    "CURE_Affliction": {
+      "hits": 11,
+      "n": 57
+    },
+    "CURE_Food_Treatment": {
+      "hits": 6,
+      "n": 57
+    },
+    "INGESTION_Context": {
+      "hits": 12,
+      "n": 65
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 23,
+      "n": 65
+    },
+    "INGESTION_Ingestor": {
+      "hits": 13,
+      "n": 65
+    },
+    "INGESTION_Manner": {
+      "hits": 16,
+      "n": 65
+    },
+    "INGESTION_Purpose": {
+      "hits": 29,
+      "n": 65
+    },
+    "PR_Food_Patient": {
+      "hits": 5,
+      "n": 30
+    },
+    "PR_Medium": {
+      "hits": 11,
+      "n": 30
+    },
+    "PR_Technique": {
+      "hits": 8,
+      "n": 30
+    }
+  },
+  "step_c_soft_by_frame": {
+    "INGESTION": {
+      "comparable": 65,
+      "joint_accuracy": 0.07692307692307693,
+      "micro_accuracy": 0.28615384615384615
+    },
+    "COOKING_CREATION": {
+      "comparable": 38,
+      "joint_accuracy": 0.02631578947368421,
+      "micro_accuracy": 0.23684210526315788
+    },
+    "CURE": {
+      "comparable": 57,
+      "joint_accuracy": 0.08771929824561403,
+      "micro_accuracy": 0.14912280701754385
+    },
+    "PRESERVING": {
+      "comparable": 30,
+      "joint_accuracy": 0.13333333333333333,
+      "micro_accuracy": 0.26666666666666666
+    }
+  }
+}Report: /Volumes/Extreme SSD/scratch/trifecta/eval/report.md
+
+===== gold=trifecta_gold_pre_ingr_fix  predictions=gold_predictions_post_ingr_fix =====
+{
+  "total": 1674,
+  "step_a_entity_accuracy": 0.8990442054958184,
+  "step_a_metaphor_accuracy": 0.9217443249701314,
+  "step_b_accuracy": 0.5099540581929556,
+  "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.4121951219512195,
+    "CURE": 0.6716417910447762,
+    "INGESTION": 0.7745098039215687,
+    "NONE": 0.20754716981132076,
+    "PRESERVING": 0.9513888888888888
+  },
+  "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.896551724137931,
+    "CURE": 0.6122448979591837,
+    "INGESTION": 0.16808510638297872,
+    "NONE": 0.5789473684210527,
+    "PRESERVING": 0.5
+  },
+  "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.5647451963241437,
+    "CURE": 0.6405693950177935,
+    "INGESTION": 0.27622377622377625,
+    "NONE": 0.3055555555555556,
+    "PRESERVING": 0.6555023923444976
+  },
+  "dropout_agreement": 0.9002389486260454,
+  "by_text_regime": {
+    "LITERARY": {
+      "accuracy": 0.6461538461538462,
+      "count": 65.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.2727272727272727,
+        "CURE": 0.5,
+        "INGESTION": 0.9259259259259259,
+        "NONE": 0.52,
+        "PRESERVING": 0.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 1.0,
+        "CURE": 0.5,
+        "INGESTION": 0.5952380952380952,
+        "NONE": 0.7647058823529411,
+        "PRESERVING": 0.0
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.42857142857142855,
+        "CURE": 0.5,
+        "INGESTION": 0.7246376811594204,
+        "NONE": 0.6190476190476191,
+        "PRESERVING": 0.0
+      }
+    },
+    "UNKNOWN": {
+      "accuracy": 0.5074183976261127,
+      "count": 1011.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.4179523141654979,
+        "CURE": 0.6486486486486487,
+        "INGESTION": 0.7540983606557377,
+        "NONE": 0.0,
+        "PRESERVING": 0.968
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.9283489096573209,
+        "CURE": 0.8,
+        "INGESTION": 0.11704834605597965,
+        "NONE": 0.0,
+        "PRESERVING": 0.5127118644067796
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5764023210831721,
+        "CURE": 0.7164179104477612,
+        "INGESTION": 0.2026431718061674,
+        "NONE": 0.0,
+        "PRESERVING": 0.6703601108033241
+      }
+    },
+    "MEDICAL": {
+      "accuracy": 0.5227272727272727,
+      "count": 44.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.38095238095238093,
+        "CURE": 0.7272727272727273,
+        "INGESTION": 0.5,
+        "NONE": 0.3333333333333333,
+        "PRESERVING": 1.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7272727272727273,
+        "CURE": 0.5,
+        "INGESTION": 0.2,
+        "NONE": 0.4,
+        "PRESERVING": 0.5714285714285714
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5,
+        "CURE": 0.5925925925925926,
+        "INGESTION": 0.28571428571428575,
+        "NONE": 0.3636363636363636,
+        "PRESERVING": 0.7272727272727273
+      }
+    },
+    "RECIPE_PRACTICE": {
+      "accuracy": 0.4658385093167702,
+      "count": 161.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.3888888888888889,
+        "CURE": 0.717391304347826,
+        "INGESTION": 0.0,
+        "NONE": 0.07692307692307693,
+        "PRESERVING": 0.8
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.717948717948718,
+        "CURE": 0.4852941176470588,
+        "INGESTION": 0.0,
+        "NONE": 0.2857142857142857,
+        "PRESERVING": 0.4
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5045045045045045,
+        "CURE": 0.5789473684210527,
+        "INGESTION": 0.0,
+        "NONE": 0.12121212121212123,
+        "PRESERVING": 0.5333333333333333
+      }
+    },
+    "SCIENTIFIC": {
+      "accuracy": 0.0,
+      "count": 1.0,
+      "per_frame_precision": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_recall": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_f1": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      }
+    },
+    "ADMIN_TRADE": {
+      "accuracy": 0.5,
+      "count": 2.0,
+      "per_frame_precision": {
+        "INGESTION": 0.0,
+        "NONE": 1.0
+      },
+      "per_frame_recall": {
+        "INGESTION": 0.0,
+        "NONE": 0.5
+      },
+      "per_frame_f1": {
+        "INGESTION": 0.0,
+        "NONE": 0.6666666666666666
+      }
+    },
+    "TRAVEL": {
+      "accuracy": 0.5454545454545454,
+      "count": 22.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.7777777777777778,
+        "NONE": 0.4
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.5833333333333334,
+        "NONE": 0.6666666666666666
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.6666666666666666,
+        "NONE": 0.5
+      }
+    }
+  },
+  "by_century": {
+    "unknown": {
+      "accuracy": 0.5099540581929556,
+      "count": 1306.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.4121951219512195,
+        "CURE": 0.6716417910447762,
+        "INGESTION": 0.7745098039215687,
+        "NONE": 0.20754716981132076,
+        "PRESERVING": 0.9513888888888888
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.896551724137931,
+        "CURE": 0.6122448979591837,
+        "INGESTION": 0.16808510638297872,
+        "NONE": 0.5789473684210527,
+        "PRESERVING": 0.5
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5647451963241437,
+        "CURE": 0.6405693950177935,
+        "INGESTION": 0.27622377622377625,
+        "NONE": 0.3055555555555556,
+        "PRESERVING": 0.6555023923444976
+      }
+    }
+  },
+  "step_c_gold_rows": 693,
+  "step_c_comparable_rows": 693,
+  "step_c_joint_accuracy": 0.01875901875901876,
+  "step_c_micro_accuracy": 0.15060728744939272,
+  "step_c_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.21348314606741572,
+    "COOKING_CREATION_Method": 0.07865168539325842,
+    "COOKING_CREATION_Process": 0.23595505617977527,
+    "CURE_Affliction": 0.12844036697247707,
+    "CURE_Food_Treatment": 0.06422018348623854,
+    "INGESTION_Context": 0.156,
+    "INGESTION_Food_Patient": 0.096,
+    "INGESTION_Ingestor": 0.148,
+    "INGESTION_Manner": 0.132,
+    "INGESTION_Purpose": 0.208,
+    "PR_Food_Patient": 0.17142857142857143,
+    "PR_Medium": 0.2571428571428571,
+    "PR_Technique": 0.05714285714285714
+  },
+  "step_c_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 19,
+      "n": 89
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 7,
+      "n": 89
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 21,
+      "n": 89
+    },
+    "CURE_Affliction": {
+      "hits": 14,
+      "n": 109
+    },
+    "CURE_Food_Treatment": {
+      "hits": 7,
+      "n": 109
+    },
+    "INGESTION_Context": {
+      "hits": 39,
+      "n": 250
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 24,
+      "n": 250
+    },
+    "INGESTION_Ingestor": {
+      "hits": 37,
+      "n": 250
+    },
+    "INGESTION_Manner": {
+      "hits": 33,
+      "n": 250
+    },
+    "INGESTION_Purpose": {
+      "hits": 52,
+      "n": 250
+    },
+    "PR_Food_Patient": {
+      "hits": 42,
+      "n": 245
+    },
+    "PR_Medium": {
+      "hits": 63,
+      "n": 245
+    },
+    "PR_Technique": {
+      "hits": 14,
+      "n": 245
+    }
+  },
+  "step_c_by_frame": {
+    "INGESTION": {
+      "comparable": 250,
+      "joint_accuracy": 0.02,
+      "micro_accuracy": 0.148
+    },
+    "COOKING_CREATION": {
+      "comparable": 89,
+      "joint_accuracy": 0.0,
+      "micro_accuracy": 0.1760299625468165
+    },
+    "CURE": {
+      "comparable": 109,
+      "joint_accuracy": 0.027522935779816515,
+      "micro_accuracy": 0.0963302752293578
+    },
+    "PRESERVING": {
+      "comparable": 245,
+      "joint_accuracy": 0.02040816326530612,
+      "micro_accuracy": 0.1619047619047619
+    }
+  },
+  "step_c_soft_joint_accuracy": 0.03463203463203463,
+  "step_c_soft_micro_accuracy": 0.17408906882591094,
+  "step_c_soft_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.3707865168539326,
+    "COOKING_CREATION_Method": 0.1348314606741573,
+    "COOKING_CREATION_Process": 0.2696629213483146,
+    "CURE_Affliction": 0.1834862385321101,
+    "CURE_Food_Treatment": 0.09174311926605505,
+    "INGESTION_Context": 0.156,
+    "INGESTION_Food_Patient": 0.152,
+    "INGESTION_Ingestor": 0.152,
+    "INGESTION_Manner": 0.136,
+    "INGESTION_Purpose": 0.208,
+    "PR_Food_Patient": 0.17959183673469387,
+    "PR_Medium": 0.2857142857142857,
+    "PR_Technique": 0.0653061224489796
+  },
+  "step_c_soft_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 33,
+      "n": 89
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 12,
+      "n": 89
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 24,
+      "n": 89
+    },
+    "CURE_Affliction": {
+      "hits": 20,
+      "n": 109
+    },
+    "CURE_Food_Treatment": {
+      "hits": 10,
+      "n": 109
+    },
+    "INGESTION_Context": {
+      "hits": 39,
+      "n": 250
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 38,
+      "n": 250
+    },
+    "INGESTION_Ingestor": {
+      "hits": 38,
+      "n": 250
+    },
+    "INGESTION_Manner": {
+      "hits": 34,
+      "n": 250
+    },
+    "INGESTION_Purpose": {
+      "hits": 52,
+      "n": 250
+    },
+    "PR_Food_Patient": {
+      "hits": 44,
+      "n": 245
+    },
+    "PR_Medium": {
+      "hits": 70,
+      "n": 245
+    },
+    "PR_Technique": {
+      "hits": 16,
+      "n": 245
+    }
+  },
+  "step_c_soft_by_frame": {
+    "INGESTION": {
+      "comparable": 250,
+      "joint_accuracy": 0.04,
+      "micro_accuracy": 0.1608
+    },
+    "COOKING_CREATION": {
+      "comparable": 89,
+      "joint_accuracy": 0.02247191011235955,
+      "micro_accuracy": 0.25842696629213485
+    },
+    "CURE": {
+      "comparable": 109,
+      "joint_accuracy": 0.05504587155963303,
+      "micro_accuracy": 0.13761467889908258
+    },
+    "PRESERVING": {
+      "comparable": 245,
+      "joint_accuracy": 0.024489795918367346,
+      "micro_accuracy": 0.17687074829931973
+    }
+  }
+}Report: /Volumes/Extreme SSD/scratch/trifecta/eval/report.md
+
+===== gold=trifecta_gold_pre_ingr_fix  predictions=gold_predictions_pre_ingr_fix =====
+{
+  "total": 451,
+  "step_a_entity_accuracy": 0.7627494456762749,
+  "step_a_metaphor_accuracy": 0.7915742793791575,
+  "step_b_accuracy": 0.534965034965035,
+  "step_b_per_frame_precision": {
+    "COOKING_CREATION": 0.4772727272727273,
+    "CURE": 0.7073170731707317,
+    "INGESTION": 0.7818181818181819,
+    "NONE": 0.26506024096385544,
+    "PRESERVING": 0.8947368421052632
+  },
+  "step_b_per_frame_recall": {
+    "COOKING_CREATION": 0.6885245901639344,
+    "CURE": 0.5272727272727272,
+    "INGESTION": 0.4725274725274725,
+    "NONE": 0.5789473684210527,
+    "PRESERVING": 0.4146341463414634
+  },
+  "step_b_per_frame_f1": {
+    "COOKING_CREATION": 0.5637583892617449,
+    "CURE": 0.6041666666666666,
+    "INGESTION": 0.589041095890411,
+    "NONE": 0.36363636363636365,
+    "PRESERVING": 0.5666666666666667
+  },
+  "dropout_agreement": 0.7671840354767184,
+  "by_text_regime": {
+    "LITERARY": {
+      "accuracy": 0.6461538461538462,
+      "count": 65.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.2727272727272727,
+        "CURE": 0.5,
+        "INGESTION": 0.9259259259259259,
+        "NONE": 0.52,
+        "PRESERVING": 0.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 1.0,
+        "CURE": 0.5,
+        "INGESTION": 0.5952380952380952,
+        "NONE": 0.7647058823529411,
+        "PRESERVING": 0.0
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.42857142857142855,
+        "CURE": 0.5,
+        "INGESTION": 0.7246376811594204,
+        "NONE": 0.6190476190476191,
+        "PRESERVING": 0.0
+      }
+    },
+    "UNKNOWN": {
+      "accuracy": 0.45454545454545453,
+      "count": 44.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.7142857142857143,
+        "CURE": 0.5714285714285714,
+        "INGESTION": 0.7142857142857143,
+        "NONE": 0.0,
+        "PRESERVING": 1.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.5555555555555556,
+        "CURE": 0.6666666666666666,
+        "INGESTION": 0.4,
+        "NONE": 0.0,
+        "PRESERVING": 0.3333333333333333
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.6250000000000001,
+        "CURE": 0.6153846153846153,
+        "INGESTION": 0.5128205128205129,
+        "NONE": 0.0,
+        "PRESERVING": 0.5
+      }
+    },
+    "MEDICAL": {
+      "accuracy": 0.5227272727272727,
+      "count": 44.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.38095238095238093,
+        "CURE": 0.7272727272727273,
+        "INGESTION": 0.5,
+        "NONE": 0.3333333333333333,
+        "PRESERVING": 1.0
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7272727272727273,
+        "CURE": 0.5,
+        "INGESTION": 0.2,
+        "NONE": 0.4,
+        "PRESERVING": 0.5714285714285714
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5,
+        "CURE": 0.5925925925925926,
+        "INGESTION": 0.28571428571428575,
+        "NONE": 0.3636363636363636,
+        "PRESERVING": 0.7272727272727273
+      }
+    },
+    "RECIPE_PRACTICE": {
+      "accuracy": 0.5092592592592593,
+      "count": 108.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.5434782608695652,
+        "CURE": 0.8,
+        "INGESTION": 0.0,
+        "NONE": 0.07692307692307693,
+        "PRESERVING": 0.8571428571428571
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.7142857142857143,
+        "CURE": 0.5333333333333333,
+        "INGESTION": 0.0,
+        "NONE": 0.2857142857142857,
+        "PRESERVING": 0.4
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.617283950617284,
+        "CURE": 0.64,
+        "INGESTION": 0.0,
+        "NONE": 0.12121212121212123,
+        "PRESERVING": 0.5454545454545455
+      }
+    },
+    "SCIENTIFIC": {
+      "accuracy": 0.0,
+      "count": 1.0,
+      "per_frame_precision": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_recall": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      },
+      "per_frame_f1": {
+        "CURE": 0.0,
+        "INGESTION": 0.0
+      }
+    },
+    "ADMIN_TRADE": {
+      "accuracy": 0.5,
+      "count": 2.0,
+      "per_frame_precision": {
+        "INGESTION": 0.0,
+        "NONE": 1.0
+      },
+      "per_frame_recall": {
+        "INGESTION": 0.0,
+        "NONE": 0.5
+      },
+      "per_frame_f1": {
+        "INGESTION": 0.0,
+        "NONE": 0.6666666666666666
+      }
+    },
+    "TRAVEL": {
+      "accuracy": 0.5454545454545454,
+      "count": 22.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.7777777777777778,
+        "NONE": 0.4
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.5833333333333334,
+        "NONE": 0.6666666666666666
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.3333333333333333,
+        "CURE": 0.0,
+        "INGESTION": 0.6666666666666666,
+        "NONE": 0.5
+      }
+    }
+  },
+  "by_century": {
+    "unknown": {
+      "accuracy": 0.534965034965035,
+      "count": 286.0,
+      "per_frame_precision": {
+        "COOKING_CREATION": 0.4772727272727273,
+        "CURE": 0.7073170731707317,
+        "INGESTION": 0.7818181818181819,
+        "NONE": 0.26506024096385544,
+        "PRESERVING": 0.8947368421052632
+      },
+      "per_frame_recall": {
+        "COOKING_CREATION": 0.6885245901639344,
+        "CURE": 0.5272727272727272,
+        "INGESTION": 0.4725274725274725,
+        "NONE": 0.5789473684210527,
+        "PRESERVING": 0.4146341463414634
+      },
+      "per_frame_f1": {
+        "COOKING_CREATION": 0.5637583892617449,
+        "CURE": 0.6041666666666666,
+        "INGESTION": 0.589041095890411,
+        "NONE": 0.36363636363636365,
+        "PRESERVING": 0.5666666666666667
+      }
+    }
+  },
+  "step_c_gold_rows": 190,
+  "step_c_comparable_rows": 190,
+  "step_c_joint_accuracy": 0.06315789473684211,
+  "step_c_micro_accuracy": 0.2255054432348367,
+  "step_c_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.18421052631578946,
+    "COOKING_CREATION_Method": 0.05263157894736842,
+    "COOKING_CREATION_Process": 0.3157894736842105,
+    "CURE_Affliction": 0.17543859649122806,
+    "CURE_Food_Treatment": 0.10526315789473684,
+    "INGESTION_Context": 0.18461538461538463,
+    "INGESTION_Food_Patient": 0.26153846153846155,
+    "INGESTION_Ingestor": 0.2,
+    "INGESTION_Manner": 0.23076923076923078,
+    "INGESTION_Purpose": 0.4461538461538462,
+    "PR_Food_Patient": 0.13333333333333333,
+    "PR_Medium": 0.3333333333333333,
+    "PR_Technique": 0.26666666666666666
+  },
+  "step_c_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 7,
+      "n": 38
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 2,
+      "n": 38
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 12,
+      "n": 38
+    },
+    "CURE_Affliction": {
+      "hits": 10,
+      "n": 57
+    },
+    "CURE_Food_Treatment": {
+      "hits": 6,
+      "n": 57
+    },
+    "INGESTION_Context": {
+      "hits": 12,
+      "n": 65
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 17,
+      "n": 65
+    },
+    "INGESTION_Ingestor": {
+      "hits": 13,
+      "n": 65
+    },
+    "INGESTION_Manner": {
+      "hits": 15,
+      "n": 65
+    },
+    "INGESTION_Purpose": {
+      "hits": 29,
+      "n": 65
+    },
+    "PR_Food_Patient": {
+      "hits": 4,
+      "n": 30
+    },
+    "PR_Medium": {
+      "hits": 10,
+      "n": 30
+    },
+    "PR_Technique": {
+      "hits": 8,
+      "n": 30
+    }
+  },
+  "step_c_by_frame": {
+    "INGESTION": {
+      "comparable": 65,
+      "joint_accuracy": 0.06153846153846154,
+      "micro_accuracy": 0.26461538461538464
+    },
+    "COOKING_CREATION": {
+      "comparable": 38,
+      "joint_accuracy": 0.0,
+      "micro_accuracy": 0.18421052631578946
+    },
+    "CURE": {
+      "comparable": 57,
+      "joint_accuracy": 0.07017543859649122,
+      "micro_accuracy": 0.14035087719298245
+    },
+    "PRESERVING": {
+      "comparable": 30,
+      "joint_accuracy": 0.13333333333333333,
+      "micro_accuracy": 0.24444444444444444
+    }
+  },
+  "step_c_soft_joint_accuracy": 0.07894736842105263,
+  "step_c_soft_micro_accuracy": 0.25038880248833595,
+  "step_c_soft_field_accuracy": {
+    "COOKING_CREATION_Food_Product": 0.21052631578947367,
+    "COOKING_CREATION_Method": 0.13157894736842105,
+    "COOKING_CREATION_Process": 0.3684210526315789,
+    "CURE_Affliction": 0.19298245614035087,
+    "CURE_Food_Treatment": 0.10526315789473684,
+    "INGESTION_Context": 0.18461538461538463,
+    "INGESTION_Food_Patient": 0.35384615384615387,
+    "INGESTION_Ingestor": 0.2,
+    "INGESTION_Manner": 0.24615384615384617,
+    "INGESTION_Purpose": 0.4461538461538462,
+    "PR_Food_Patient": 0.16666666666666666,
+    "PR_Medium": 0.36666666666666664,
+    "PR_Technique": 0.26666666666666666
+  },
+  "step_c_soft_field_counts": {
+    "COOKING_CREATION_Food_Product": {
+      "hits": 8,
+      "n": 38
+    },
+    "COOKING_CREATION_Method": {
+      "hits": 5,
+      "n": 38
+    },
+    "COOKING_CREATION_Process": {
+      "hits": 14,
+      "n": 38
+    },
+    "CURE_Affliction": {
+      "hits": 11,
+      "n": 57
+    },
+    "CURE_Food_Treatment": {
+      "hits": 6,
+      "n": 57
+    },
+    "INGESTION_Context": {
+      "hits": 12,
+      "n": 65
+    },
+    "INGESTION_Food_Patient": {
+      "hits": 23,
+      "n": 65
+    },
+    "INGESTION_Ingestor": {
+      "hits": 13,
+      "n": 65
+    },
+    "INGESTION_Manner": {
+      "hits": 16,
+      "n": 65
+    },
+    "INGESTION_Purpose": {
+      "hits": 29,
+      "n": 65
+    },
+    "PR_Food_Patient": {
+      "hits": 5,
+      "n": 30
+    },
+    "PR_Medium": {
+      "hits": 11,
+      "n": 30
+    },
+    "PR_Technique": {
+      "hits": 8,
+      "n": 30
+    }
+  },
+  "step_c_soft_by_frame": {
+    "INGESTION": {
+      "comparable": 65,
+      "joint_accuracy": 0.07692307692307693,
+      "micro_accuracy": 0.28615384615384615
+    },
+    "COOKING_CREATION": {
+      "comparable": 38,
+      "joint_accuracy": 0.02631578947368421,
+      "micro_accuracy": 0.23684210526315788
+    },
+    "CURE": {
+      "comparable": 57,
+      "joint_accuracy": 0.08771929824561403,
+      "micro_accuracy": 0.14912280701754385
+    },
+    "PRESERVING": {
+      "comparable": 30,
+      "joint_accuracy": 0.13333333333333333,
+      "micro_accuracy": 0.26666666666666666
+    }
+  }
+}Report: /Volumes/Extreme SSD/scratch/trifecta/eval/report.md
+

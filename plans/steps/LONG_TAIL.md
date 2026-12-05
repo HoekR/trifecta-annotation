@@ -270,8 +270,8 @@ Same ~30 missing words, known food word within 180 characters:
   - English (81 files): 907 INGESTION targets, **166 remain**; 306 COOKING_CREATION, 393 NONE.
 - **Hand gold** (`trifecta_gold`, 1,674 rows): 1,237 rows come from INCEpTION; 383 of its 475 INGESTION rows are
   INCEpTION imports, marked gold with no review flag. By the raw-export ratio most are ingredient annotations.
-  So INGESTION per-frame scores (e.g. F1 0.83 in `docs/ANNOTATION_STRATEGY.md`) were measured largely on ingredient
-  rows. Also affected: IAA-agreed gold (`inception_nl_v2_iaa_agreed_gold`: INGESTION 197 of 394), Step B silver for
+  ~~So INGESTION per-frame scores (e.g. F1 0.83) were measured largely on ingredient rows~~ — wrong: the
+  published gold evals contained no INCEpTION rows (see `GOLD_INGR_FIX.md`, correction). Also affected: IAA-agreed gold (`inception_nl_v2_iaa_agreed_gold`: INGESTION 197 of 394), Step B silver for
   GijsBERT (`scripts/export_gijsbert.py`), Step C span export (`stepc_span_export.py`).
 - Smaller collapses in the same map: `COOKING_CREATION_Cook` → Method, `PR_Agent` → `PR_Medium`, `CURE_Patient` →
   `CURE_Food_Treatment`.
