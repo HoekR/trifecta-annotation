@@ -252,3 +252,26 @@ Rik's idea ("an artificial translation, for instance by DeepL"), docx route (Rik
 
 DeepL roughly doubles the Dutch for the paper's six columns; INGREDIENTS and INGESTION stay almost Dutch-gold-only.
 Not yet in: projections from the Buchan and Cheyne alignments.
+
+## Step 2: continued pretraining of XLM-R base (6 Dec, running)
+
+Caveats discussed with Rik first (gain may be 1–3 points and hard to see on 199 Dutch sentences; Dutch ceiling may
+be the annotation; tokenizer stays modern; language balance; OCR quality; mild leakage; compute). Rik: "go ahead,
+exclude the cascade gold sources".
+
+**Corpus** (`scripts/dapt_corpus.py` → scratch `dapt_corpus`):
+- Excluded: every cascade-gold source: the 61 DBNL works (by id), the Dutch and English INCEpTION documents,
+  preservare; English Gutenberg works by title keyword (17 hits, Miss Leslie wholesale, on the safe side).
+- Paragraph filter: length, share of real words, word length, and **language** (own function words ≥ 12% and more
+  than the other language's: the colonial OCR holds Latin appendices; *of* / *in* are Dutch and English).
+- Held out: ~1% of each source's tokens as whole documents, at least one per source (Buchan's Dutch is held out:
+  a fair test of 18th-century medicine).
+- Dutch 25.8M train tokens: DBNL non-fiction / prose 13.2M (64 random works), Gutenberg NL 8.1M, colonial OCR 3.5M,
+  Cheyne 0.2M. English 23.3M: event works 10.1M (56), cookery 8.2M (capped), medicine 5.0M (Gutenberg, authors born
+  ≤ 1870; 400 books fetched, travel not reached: the event works hold 14 travel books).
+
+**Training** (`scripts/dapt_xlmr.py` → scratch `one_tagger/dapt/xlmr_base/`): blocks of 256, languages 1:1,
+47.3M tokens, 5,771 steps of 32, lr 5e-5, one epoch; output layer only at masked positions (a full 250k-word
+logits tensor would be ~8 GB per batch); checkpoints every 500 steps; held-out loss every 1,000.
+Speed test 1,535 tok/s → **≈ 8.6 h locally** (no Lyceum). Started Sun 6 Dec 11:16.
+**Held-out MLM loss before: Dutch 2.89, English 2.00.** Check: both must drop.
