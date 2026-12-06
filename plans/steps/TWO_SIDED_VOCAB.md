@@ -120,6 +120,40 @@ j/g, c/k, i/y: *Cadix/cadiz*, *jenever/genever*; Rik: a variant is not a differe
 - Review file for Rik: scratch `two_sided_vocab/translations_compared.xlsx` (column `problem`: 223 rows flagged,
   8 known errors checked by hand in red; disagreements first; column `rik_english`). Kept off the public repo.
 
+## Parallel texts: English works with a Dutch translation (checked 6 Dec)
+
+Rik: "are there any translations of english texts available full text that we could compare against? … partial is
+good as well." Uses: (1) tagger consistency across languages on aligned passages, no annotation needed;
+(2) projecting English annotations onto the aligned Dutch sentences (silver Dutch training data); (3) word links for
+the two-column thesaurus from historical usage in context, not from DeepL.
+
+None of the 77 event works has a Dutch translation on Gutenberg (surname match against the Dutch catalogue).
+Found elsewhere:
+
+| work | English | Dutch | status |
+|---|---|---|---|
+| Stedman, *Narrative … Surinam* (1796; not an event work) | Gutenberg #65715, #69441 (2 vols) | *Reize naar Surinamen* 1799–1800, Gutenberg #8096–8099 (in `gutenberg_nl`) | **both sides full text, proofread: start here** |
+| Pfeiffer, *A Woman's Journey Round the World* (event work, 1851) | in the event corpus | *Reis eener vrouw rondom de wereld*, 1852, 2 vols, Gorinchem: Noorduyn | Dutch exists; full text to find (Delpher / Google Books). Both translated from the German *Eine Frauenfahrt um die Welt* (1850) |
+| Buchan, *Domestic Medicine* (event work, 1791; in the English INCEpTION export) | in the event corpus | *Huislyke geneeskunde*, 2nd pr. Utrecht: Van den Brink 1780 (STCN) | Dutch exists; full text to find. English annotations exist, so projection is possible |
+| Cheyne, *An Essay of Health and Long Life* (event work, 1724) | in the event corpus | *Eene proeve om gezond en lang te leeven*, Amsterdam: Wetstein & Smith 1727, reissued Tirion 1734 (STCN; tr. J. de Witt, "corrected and enlarged") | Dutch exists; full text to find |
+| Chomel, *Dictionnaire oeconomique* (French 1709) | Bradley, *Dictionaire Oeconomique*, 1725 (HathiTrust full view, Wellcome, ECCO) | *Huishoudelyk woordboek* 1743 (in our corpus) | three-way; Dutch expanded, so partial overlap; fits the planned lineage study |
+| Lumholtz, *Through Central Borneo* (1920) | Gutenberg #7489 | not found ("Ons mooi Indië: uit Dajakland", Meulenhoff 1922, is Jongejans, #62550, not Lumholtz) | no |
+| Lind, *Treatise of the Scurvy* (1753) | | not found | no |
+
+**Full texts (6 Dec):** Pfeiffer's Dutch has page images on HathiTrust (Online Books Page); for Buchan (1780) and
+Cheyne (1727/1734) no online scan found by web search: **Rik to look in Delpher / Google Books**.
+
+**Stedman aligned (6 Dec; `scripts/parallel_stedman.py` → scratch `parallel_texts/stedman/aligned.tsv`).** English
+fetched (Gutenberg #65715, #69441). Chapters by number (30 each; the Dutch part 4 has a translator's appendix with
+its own chapters, cut off), then sentences by LaBSE similarity with 1-1 / 1-2 / 2-1 beads and skips.
+- 4,101 sentence pairs; 2,671 with similarity ≥ 0.6. Dutch has ~40% more sentences: the translator splits long
+  English sentences (2,642 of the beads are 1 English : 2 Dutch); 614 Dutch sentences have no English counterpart.
+- Hand check of 20 random pairs ≥ 0.6: 17 right, 3 partly (same passage, abridged or reworded), 0 wrong.
+  The translation is free: *close to the trunk* becomes *dicht by den top*; good for meaning-level comparison, and a
+  warning for projecting annotations (check the projected span exists in the Dutch).
+- Weak chapters: 19 (mean 0.35; the Dutch chapter has 391 sentences against 157, the boundary probably differs) and
+  30 (0.33; the English chapter carries the endnotes). To fix before using those two.
+
 ## Next (in order)
 
 1. **Rik:** review `translations_compared.xlsx`: the red rows and "all three differ" (52) first; fill `rik_english`.

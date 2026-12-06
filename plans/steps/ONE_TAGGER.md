@@ -203,3 +203,11 @@ Correction (6 Dec): "Example (1).txt" in the Dutch export is the annotators' Eng
 English bronze. Dutch = 4 documents, 199 sentences, 9,531 tokens, union 4,869 spans (FOOD_ENTITY 1,030, PRESERVING
 129, INGESTION 144). FOOD_Descriptor (dropped) sits on the same span as a DESCR_* label in 91% (NL) / 98% (EN) of
 cases: the paper kept only DESCR_*; nothing lost. FOOD_Count / FOOD_Unit are kept (FOOD_ATTRIBUTES).
+
+### Parallel texts (6 Dec)
+
+English–Dutch translation pairs are listed in `TWO_SIDED_VOCAB.md` § Parallel texts. For this plan: Stedman (both
+sides proofread on Gutenberg) as a test of the joint tagger's consistency across languages on aligned passages
+(step 4); Buchan (English INCEpTION annotations exist; Dutch 1780 translation) for projecting English annotations
+onto Dutch as silver, once the Dutch full text is found. Step 3 also gets an English-only → Dutch cell and a learning
+curve (all English + 25/50/100% Dutch) to measure what each language contributes.
