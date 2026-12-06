@@ -1,0 +1,205 @@
+# One English+Dutch food tagger on the English approach; comparison with the Dutch cascade (5 Dec 2026)
+
+## Context
+
+Rik (5 Dec 2026): "a two sided compare of dutch and english approach: reconciling the english corpus to the
+cascade, try and make one model for english and dutch on basis of the english approach."
+
+- **English approach** (paper repo `~/develop/extracting-food-uses`, run in `~/develop/Trifecta-event`): MacBERTh
+  fine-tuned with MaChAmp, one `seq_bio` task per frame layer (6 layers + `CURE__L1` for nesting), sentence level.
+  Gold `data/english/gold_final.tsv`, 811 sentences / 44k tokens. 5-fold CV span micro-F1: **MacBERTh 0.782**,
+  mBERT 0.748, lexical baseline 0.611 (`multitask_setting/multi_results/`). No INGESTION layer.
+- **Dutch approach** (this repo): vocabulary-anchored harvest → LLM cascade A/B/C, scored with `run_eval`.
+  Step B on the repaired gold: Dutch 0.57, English 0.70.
+- **No Dutch BIO tagger has ever been trained.** Earlier Dutch encoder work was sequence classification (sieve,
+  GysBERT Step B 62–67% vs qwen 75%) or QA span extraction (Dutch EM 0.05–0.26, failed on passage length).
+  A sentence-level tagger avoids that failure by construction.
+- Decision (Rik, 5 Dec): base = **XLM-R, adapted first** by continued pretraining on our historical NL+EN text.
+  MacBERTh (EN) and GysBERT (NL), trained with the same recipe, are references: what does one model cost per language?
+- Rik's caution, to be tested and not assumed: "an IOB approach does not generalise beyond the patterns in its
+  annotated examples" (LONG_TAIL.md). Step 6 tests exactly that.
+
+Record in repo: `plans/steps/ONE_TAGGER.md` + PLAN.md row (plans in repo, not memory).
+
+## Steps
+
+### 0. Reproduce the English baseline first (sanity gate)
+Retrain MacBERTh with the paper's own code and folds (`extracting-food-uses/multitask_setting/machamp_cv/`:
+`make_folds.py`, `run_cv.py`, `biocv.py`, `recompose_predictions.py`, `evaluate_cv.py`, `patch_machamp.py`) on
+`gold_final.tsv`. Target: micro-F1 0.78 ± 0.02. Check MaChAmp runs on MPS; if not, the paper's HF alternative
+`multiclass_real/run_hf_multiclass.py` structure becomes the trainer (one head per layer). No model file needed from
+the authors. Nothing else starts until this reproduces.
+
+### 1. Dutch BIO data from the raw INCEpTION exports (not from the gold CSV)
+- New `trifecta_annotation/adapters/inception_bio.py` + `scripts/inception_to_bio.py`: reuse `parse_webanno_tsv`
+  (`adapters/inception_tsv.py`, multi-line fix included) and write the paper's column layout directly from the
+  token spans: multi-token spans kept, nesting with `|` as in `gold_final.tsv`. This avoids `gold_bio_export.py`'s
+  literal-match loss.
+- Label mapping (one table, `docs/LABEL_MAPPING_EN_NL.md` extended): Dutch extras folded into the English scheme
+  where the English scheme has the slot; **INGR_Material → COOKING_CREATION_Food_Material** (*overturned 5 Dec, see Step 1 result: INGR gets its own column*) (the English scheme's
+  ingredient slot), so the thousands of ingredient spans come back instead of being dropped; an **INGESTION**
+  7th layer kept (extended7) and trained as its own task (English simply has no examples).
+- Sources: NL export (57 files, `<scratch>/inception_nl/export_20260703`) and the EN INCEpTION export (81 files)
+  as extra English data next to `gold_final.tsv`. Annotator choice: IAA-curated where available, else one fixed
+  annotator per document; report agreement per layer (the Dutch effort stopped on low IAA: that is the noise floor).
+- Output on scratch, manifest names `bio_nl_inception`, `bio_en_inception`; stats: sentences, tokens, spans per label.
+- **Gate (Rik):** counts per layer per language. If Dutch is too thin for a layer (< ~100 spans), step 3 adds
+  silver: cascade annotations grounded to BIO (`gold_bio_export` mapping run on predictions, literal spans only,
+  marked silver, never in test).
+
+### 2. Adapt XLM-R to historical NL+EN (continued MLM pretraining)
+- Corpus builder `scripts/dapt_corpus.py`: Dutch = DBNL XML sweep texts, KB cookbooks (Gutenberg text where it
+  exists, e.g. Visser), LDK, colonial books, `gutenberg_nl` (183 texts, fetched); English = the 77 event works
+  (fetch full texts: TWO_SIDED_VOCAB step 2) + English Gutenberg cookery/medicine/travel. Language-balanced by
+  sampling; dedup; held-out 1% per language. Token budget set after counting (aim 50–100M tokens).
+- `scripts/dapt_xlmr.py`: HF `AutoModelForMaskedLM`, `xlm-roberta-base`, keep the tokenizer, 1 epoch, MPS,
+  checkpoints + flushed progress prints + `run_progress.py` notification. Estimate printed before start;
+  if > one night locally, ask Rik before using Lyceum (credit reserved for Delpher).
+- Check: held-out MLM loss per language before/after; must drop on both.
+
+### 3. Train the tagger (the English recipe, four bases, three training sets)
+- Same fold machinery as step 0; English folds = the paper's folds (so English numbers compare with 0.782);
+  Dutch folds by document (no document in two folds).
+- Bases: **XLM-R-adapted** (the one model), XLM-R plain (what adaptation buys), MacBERTh (EN reference),
+  GysBERT (NL reference).
+- Training sets: EN only, NL only, **EN+NL joint**. Key cells: joint XLM-R-adapted vs MacBERTh on English, vs
+  GysBERT on Dutch.
+- Scripts in `scripts/tagger_*.py`, models on scratch (`tagger_models`), results `docs/evidence/one_tagger/`.
+
+### 4. Reconcile with the cascade: one yardstick each way
+- **Tagger → cascade records**: `scripts/bio_to_cascade.py`, reverse of the `gold_bio_export` mapping, reusing
+  `_collect_step_c` / `_build_step_c` from `inception_tsv.py` (fixed to keep multi-token spans): FOOD_LU on the
+  target → Step A; frame-layer LU → Step B (nearest LU to the target; adapter's priority rule as tie-break);
+  role spans → Step C. Tagger runs per sentence over the gold `context_text`, the target's sentence decides.
+  Score with `run_eval` on the 1,674 gold eval inputs, next to the qwen predictions of the weekend run.
+- **Cascade → BIO**: run the cascade (qwen, `trifecta-batch`) on the BIO test sentences, anchored on each gold
+  FOOD_LU token; convert with the `gold_bio_export` mapping; span-F1 on the same folds as the tagger.
+- **English corpus into the cascade**: cascade on a stratified sample of the 77 English works (by genre),
+  compared with the MacBERTh labels on the same sentences; tagger on a Dutch corpus sample vs the cascade's
+  existing annotations. Agreement per frame, both directions.
+- Always: by language, by frequency band, empty vs positive spans separately, anchorable subset vs full; no
+  direct comparison of English token-F1 with Dutch Step B accuracy (different units).
+
+### 5. Compare in one report
+`docs/evidence/one_tagger/report.html` (local, self-contained): baseline reproduction; data per layer; MLM
+before/after; the bases × training-sets table per language; both yardsticks; cost per 1,000 sentences (tagger
+vs 5.28 LLM calls/row); where each approach fails (header-governed recipes, CURE afflictions, INGESTION).
+
+### 6. Does the tagger generalise beyond its patterns? (Rik's caution)
+Hiding test as in LONG_TAIL step 1: entries hidden from the training data (all their spans removed from train
+sentences), then FOOD_LU recall on test sentences containing them, per frequency band; compared with the
+cascade's 59–72% ingredient-question recall on the same hidden entries.
+
+## Critical files
+- Reuse: `trifecta_annotation/adapters/inception_tsv.py` (`parse_webanno_tsv`, `_collect_step_c`, `_build_step_c`),
+  `adapters/gold_bio_export.py` (label mapping), `eval.py` (`run_eval`), `scripts/run_progress.py`,
+  `scripts/gold_reeval_report.py` (language + frequency bands), `extracting-food-uses/multitask_setting/machamp_cv/*`.
+- New: `adapters/inception_bio.py`, `scripts/{inception_to_bio,dapt_corpus,dapt_xlmr,tagger_train,tagger_eval,
+  bio_to_cascade,cascade_to_bio,compare_approaches}.py`, `plans/steps/ONE_TAGGER.md`, manifest entries.
+
+## Verification
+- Step 0 reproduces 0.78 ± 0.02 before anything else.
+- Unit tests: INCEpTION → BIO on a fixture (multi-token, nested, multi-line, INGR → Food_Material); round trip
+  gold → BIO → cascade records → `run_eval` gives ~1.0 on anchorable rows.
+- DAPT: held-out MLM loss drops for both languages; tagger fine-tuning on a 50-sentence dry run before full CV.
+- Converters tested on copies, never on live gold.
+
+## Gates (Rik)
+After step 1 (data counts, IAA), after step 2 (MLM check, before any Lyceum use), before step 5's write-up.
+
+## Step 0 result (5 Dec; `scripts/tagger_cv.py` → scratch `one_tagger/cv5_en/<run>/cv_summary.tsv`)
+
+Own trainer (not MaChAmp, which needs CUDA) on the paper's folds, scored with the paper's `evaluate_cv`. Pooled F1:
+
+| | MacBERTh | mBERT | XLM-R base | XLM-R large | paper MacBERTh | paper mBERT |
+|---|---|---|---|---|---|---|
+| all, micro | 0.765 | 0.767 | 0.781 | **0.804** | 0.782 | 0.748 |
+| all, macro | 0.683 | 0.680 | 0.694 | **0.729** | 0.669 | 0.620 |
+| FOOD_LU | 0.895 | 0.891 | 0.896 | **0.909** | 0.897 | 0.886 |
+| COOKING_CREATION | 0.698 | 0.699 | 0.729 | **0.740** | 0.715 | 0.670 |
+| PRESERVING | 0.779 | 0.756 | 0.754 | **0.804** | 0.761 | 0.728 |
+| CURE | 0.730 | 0.731 | 0.752 | **0.782** | 0.768 | 0.730 |
+
+- **Gate passed**: MacBERTh 0.765 against 0.782 (within ± 0.02). The gap is precision (0.750 vs 0.769), mostly CURE:
+  our per-token argmax can emit orphan I- tags that the paper's reader counts as spans; MaChAmp decodes BIO-valid.
+  Candidate fix: BIO-constrained decoding (after the queue, so the bases stay comparable).
+- **The paper's MacBERTh advantage over mBERT disappears with our trainer** (0.765 vs 0.767); **XLM-R base is best**
+  (5 of 6 frame groups); **XLM-R large best of all, 0.804, above the paper's MacBERTh on every frame group**
+  (about 40 min per fold against 8 for base: 3 h 20 min for 5 folds). A multilingual base costs nothing on English: supports the one-model plan. Single seed;
+  fold spread ~0.011, so confirm with 2–3 seeds before writing it up.
+- Two out-of-memory crashes, both fixed: (1) random batches padded to a 486-word sentence, MPS cache never released →
+  length-grouped batches + memory release; (2) that gave every batch its own shape, and MPS caches a kernel per shape
+  (~40 GB) → pad to multiples of 64.
+- Large vs base: +0.023, consistent (large wins all 5 folds, by 0.016–0.033) but modest (Rik: "not a *really* big
+  jump"), at 5× the compute. The whole spread of bases is 0.04, about as much as the trainer moved mBERT/MacBERTh
+  against the paper. **Consequence: steps 2–3 on XLM-R base; large once at the end, if 2 points matter then.**
+  The Dutch ceiling (human agreement 0.40) is a bigger question than the base.
+
+## Step 1 result (5 Dec; `adapters/inception_bio.py`, `scripts/inception_to_bio.py` → scratch `bio_inception`)
+
+**Converter check against the paper's gold.** The English export converted with the paper's scheme agrees with
+`gold_final` where it annotates (precision 0.82–0.90), but `gold_final` is *not* made from this export: only 254 of
+its 810 sentences occur in it, and gold has about twice the spans (best single annotator's recall 0.52). Folding INGR_* into
+COOKING_CREATION_Food_Material lowers precision (0.82 → 0.77) with no recall gain: **the paper left INGR out**.
+So INGR is not the English ingredient slot; mapping it there would teach a joint model opposite things per language.
+Layout now: the paper's 6 columns + INGREDIENTS + INGESTION; a source that never annotated a column carries `-`
+there, which the tagger masks (no loss, not scored).
+
+**Dutch data**: 5 documents, 222 sentences, 10,014 tokens (English gold: 810 / 44k), 2–5 active annotators per
+document (≥ 100 labels). The curation layer holds 316 labels: unusable.
+
+| column | NL majority | NL union | NL agreement (F1) | EN agreement (F1) | EN extra (vote2) |
+|---|---|---|---|---|---|
+| FOOD_ENTITY | 611 | 1,102 | 0.58 | 0.71 | 716 |
+| FOOD_ATTRIBUTES | 230 | 719 | 0.45 | 0.57 | 121 |
+| DESCRIPTOR | 81 | 350 | 0.27 | 0.48 | 134 |
+| COOKING_CREATION | 260 | 1,167 | 0.25 | 0.59 | 121 |
+| PRESERVING | 46 | 144 | 0.19 | 0.63 | 187 |
+| CURE | 316 | 582 | 0.38 | 0.56 | 42 |
+| INGREDIENTS | 273 | 881 | 0.33 | 0.60 | 95 |
+| INGESTION | 68 | 146 | 0.33 | 0.62 | 22 |
+| all | 1,885 | 5,091 | **0.40** | **0.63** | 1,438 |
+
+- **Dutch disagreement is 82% omission** (one annotator marks a span, the other marks nothing there); same span
+  with another label 5%, same label with another boundary 12%. The low Dutch agreement measures how completely
+  people annotated, not conflict. A majority vote therefore throws away right spans; the union (overlaps in a
+  column resolved by votes, then length) keeps them: 5,091 spans against 1,885.
+- Dropped (no column in the paper's scheme): FOOD_Descriptor (NL 250, EN 1,626), COOKING_CREATION_Cook (239),
+  CONJ (167), PR_Agent (39).
+- English extra data: 1,387 sentences from the export not in `gold_final` (288 left out). But annotators there
+  were incomplete (best single annotator's recall 0.52 against gold), so as training data it teaches false O's.
+- Under ~100 spans in the majority version: DESCRIPTOR, PRESERVING, INGESTION. In the union only PRESERVING (144) and
+  INGESTION (146) stay thin.
+
+**Gate questions (Rik):**
+1. Dutch gold: union (recommended: disagreement is omission) or majority?
+2. INGR: its own column (now), or fold into COOKING_CREATION_Food_Material for Dutch only?
+3. English export as extra training data despite its gaps, or `gold_final` only (recommended for the first run)?
+4. Dutch folds by document gives only 5 documents (one with 23 sentences): leave-one-document-out, or folds by
+   sentence within document (more stable, some leakage of document style)?
+5. Thin layers (PRESERVING, INGESTION): add silver from the cascade now, or first see what the joint model does?
+
+### Gate decisions (Rik, 6 Dec)
+
+1. Dutch gold = **union** (`bio_inception/nl/union.tsv`).
+2. INGR = **own column** (INGREDIENTS).
+3. English export = **bronze**: train only, lower loss weight, never in test; tested as gold_final vs gold_final + bronze
+   on the paper's folds.
+4. Dutch folds: neither by document (4 docs) nor by sentence. **Contiguous blocks** per document (5 blocks, a
+   one-sentence gap between them) for development, plus an **outside test**: the Dutch rows of the cascade gold
+   (other documents), tagger trained on all Dutch INCEpTION, scored through `run_eval` (yardstick 1).
+   Why: by document leaves 4 folds of very unequal size (one score per document, noisy); by sentence leaks
+   neighbouring sentences (same recipe, same style, same words) into test. Blocks keep every document in every fold
+   and cut the leakage where it is largest, at the neighbours; the cascade gold is the only test on texts the tagger
+   never saw. Recommended by Claude, agreed by Rik ("sensible").
+   **The English gold has the same problem** (Rik's suspicion, checked 6 Dec): the 255 `gold_final` sentences found in
+   the export come from 9 documents, 3 of which give 181 (a preserving text, the agreement sample, a remedy text);
+   the other 555 are not in the export, so their documents are unknown. The paper's folds are by sentence, so the
+   English 0.78 carries the neighbour leakage too: an optimistic figure, and comparable to a Dutch block split, not
+   to a Dutch outside test.
+5. Cascade silver: **as comparison only** (step 4, yardstick 2), not as training data for now.
+
+Correction (6 Dec): "Example (1).txt" in the Dutch export is the annotators' English practice text; moved to the
+English bronze. Dutch = 4 documents, 199 sentences, 9,531 tokens, union 4,869 spans (FOOD_ENTITY 1,030, PRESERVING
+129, INGESTION 144). FOOD_Descriptor (dropped) sits on the same span as a DESCR_* label in 91% (NL) / 98% (EN) of
+cases: the paper kept only DESCR_*; nothing lost. FOOD_Count / FOOD_Unit are kept (FOOD_ATTRIBUTES).

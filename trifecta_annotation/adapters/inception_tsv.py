@@ -95,9 +95,12 @@ def _clean_layer(raw: str) -> str:
     return text
 
 
-def _split_layers(cell: str) -> list[str]:
+def _split_layers(cell: str, *, keep_span_ids: bool = False) -> list[str]:
     if not cell or cell.strip() in {"_", "*"}:
         return []
+    if keep_span_ids:  # "FOOD_Count[1]": the [n] ties the tokens of one multi-token span together
+        parts = (part.strip().translate(_UNESCAPE) for part in _LAYER_SPLIT.split(cell))
+        return [part for part in parts if part not in {"", "_", "*"}]
     return [layer for layer in (_clean_layer(part) for part in _LAYER_SPLIT.split(cell)) if layer]
 
 
@@ -242,8 +245,11 @@ def _enrich_from_snippets(
     }
 
 
-def parse_webanno_tsv(path: str | Path) -> list[AnnotatedSentence]:
-    """Parse a WebAnno TSV 3.3 file into annotated sentences."""
+def parse_webanno_tsv(path: str | Path, *, keep_span_ids: bool = False) -> list[AnnotatedSentence]:
+    """Parse a WebAnno TSV 3.3 file into annotated sentences.
+
+    keep_span_ids: keep the ``[n]`` suffix on layers, so multi-token spans can be rebuilt (adapters/inception_bio.py).
+    """
     sentences: list[AnnotatedSentence] = []
     current: AnnotatedSentence | None = None
     # WebAnno writes a sentence that spans several lines as consecutive #Text= lines. Join them (fix 4 Dec 2026:
@@ -285,7 +291,7 @@ def parse_webanno_tsv(path: str | Path) -> list[AnnotatedSentence]:
                 begin=begin,
                 end=end,
                 surface=surface,
-                layers=_split_layers(layer_cell),
+                layers=_split_layers(layer_cell, keep_span_ids=keep_span_ids),
             ),
         )
 
