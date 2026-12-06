@@ -141,7 +141,32 @@ Found elsewhere:
 | Lind, *Treatise of the Scurvy* (1753) | | not found | no |
 
 **Full texts (6 Dec):** Pfeiffer's Dutch has page images on HathiTrust (Online Books Page); for Buchan (1780) and
-Cheyne (1727/1734) no online scan found by web search: **Rik to look in Delpher / Google Books**.
+Cheyne (1727/1734) no online scan found by web search. **Parked (Rik, 6 Dec: "it is an impression, but I don't
+feel like chasing obscure texts now").** Stedman is the impression: ~690 of the 2,671 good pairs mention food (rough
+count, top-1,500 event terms). It measures cross-language consistency, not correctness, in one genre; the evidence
+for the tagger comes from the Dutch blocks, the cascade gold as outside test and the paper's English folds.
+
+**Buchan aligned (6 Dec; Rik downloaded *Huislyke geneeskunde* 1780, Google Books PDF, 549 pp., text layer;
+`scripts/parallel_buchan.py` → scratch `parallel_texts/buchan/`).** English = the annotated INCEpTION excerpt
+(1791 edition, 1,479 sentences), so the English spans can be projected onto the Dutch.
+- The translation is close and the OCR usable: best pairs 0.89–0.92 and word for word (*Children may be hurt by too
+  little as well as too much food* / *Kinderen kunnen zo wel door te weinig als door teveel voedzel benadeeld worden*).
+- Method: 165 anchors (best match ≥ 0.75, monotonic through the book); every other English sentence is matched
+  inside the Dutch stretch between its anchors, kept at ≥ 0.55. (A first version that took 0.5 as anchor failed:
+  0.57 is the median best match, i.e. noise.) 405 English sentences paired, 367 at ≥ 0.6; sample of 8 between
+  anchors: 7 right, 1 partly.
+- Coverage: English sentences 0–520 (food of children, aliment, diseases) ~75% matched; 600–1,478 none. That part
+  is Buchan's dispensatory (conserves and preserves, syrups, wheys, wines, vinegars, decoctions): the most
+  food-heavy part, and **not in this PDF, which is volume 1 ("EERSTE DEEL")**. Next: the later volume (Rik).
+**Cheyne aligned (6 Dec; Rik downloaded *Eene proeve om gezond en lang te leeven* 1727, Google Books, 557 pp.;
+`parallel_buchan.py --work cheyne` → scratch `parallel_texts/cheyne/`).** English = the event model output for book44:
+1,109 MacBERTh-labelled food sentences (silver labels that can be projected; no plain English text needed).
+182 anchors; 665 English sentences paired (60%), 585 at ≥ 0.6; coverage along the book except sentences 100–200 and
+the end. Noisier than Buchan (sample of 8: 6 right, 2 off): De Witt's enlarged translation carries footnote markers
+and Latin notes inline, and the OCR picks up running heads mid-sentence (*168 Proeve om Gezond en*). Cleaning the
+Dutch (drop "(a)"-style markers and running heads) would help before projection.
+- Dutch title of Cheyne for the search: *Eene proeve om gezond en lang te leeven* (tr. J. de Witt, Amsterdam:
+  Wetstein & Smith 1727; reissue Tirion 1734).
 
 **Stedman aligned (6 Dec; `scripts/parallel_stedman.py` → scratch `parallel_texts/stedman/aligned.tsv`).** English
 fetched (Gutenberg #65715, #69441). Chapters by number (30 each; the Dutch part 4 has a translator's appendix with

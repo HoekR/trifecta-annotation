@@ -211,3 +211,23 @@ sides proofread on Gutenberg) as a test of the joint tagger's consistency across
 (step 4); Buchan (English INCEpTION annotations exist; Dutch 1780 translation) for projecting English annotations
 onto Dutch as silver, once the Dutch full text is found. Step 3 also gets an English-only → Dutch cell and a learning
 curve (all English + 25/50/100% Dutch) to measure what each language contributes.
+
+### Translate-train with DeepL (6 Dec; `scripts/deepl_bio_docx.py` → scratch `deepl_bio`)
+
+Rik's idea ("an artificial translation, for instance by DeepL"), docx route (Rik translates in DeepL).
+- **What was translated** (English → Dutch): all of `gold_final` (810 sentences, every fold, test folds included) and
+  the English bronze (1,410 sentences of the Oct 2026 export not in `gold_final`, spans both annotators marked).
+- **How**: each span a font colour unique within its sentence; overlapping spans in extra copies of the sentence;
+  a grey `[S<id>-<copy>]` key per paragraph. Reading back: copy 1's Dutch is the text, other copies' spans carried
+  over by word matching (DeepL words copies slightly differently), leading Dutch function words trimmed when the
+  English span did not start with one (*van voedsel* → *voedsel*).
+- **Result**: pilot 40 sentences 97% of spans kept; full set 2,219 sentences, **14,956 of 15,632 spans (96%)**,
+  3,955 via word matching, 517 trims; 1 sentence lost. Output `deepl_bio/full_nl.bio.tsv` (layout of
+  `bio_inception`; `-` in INGREDIENTS / INGESTION for `gold_final` rows).
+- **Status: bronze.** Modern, machine-translated Dutch: training only, never test. Teaches the frames, not the
+  historical spelling (that is step 2's job).
+- **Leakage rule.** The Dutch version of a `gold_final` sentence carries the same labels as the English. A model
+  scored on a paper fold must not train on the Dutch versions of that fold's **test** sentences (nor dev). In
+  `full_key.json`, `source == "gold_final"` rows have `sid` 0–809 = the sentence index in `gold_final.tsv` = the
+  index in the paper's `folds.json`, so the filter is direct. The English bronze has no such constraint for the
+  English folds (no overlap with `gold_final` by construction).
