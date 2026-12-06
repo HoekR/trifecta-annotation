@@ -219,6 +219,8 @@ def read(args) -> None:
     for k2, v in sorted(st.items()):
         print(f"  {k2}: {v}")
     (out / f"{args.name}_read_stats.json").write_text(json.dumps(st, indent=1))
+    # which key sentences came back, in file order (build_joint_bio.py pairs them with their metadata)
+    (out / f"{args.name}_returned_sids.json").write_text(json.dumps([bs.sentence_id for bs, _ in sents]))
 
 
 def main() -> None:

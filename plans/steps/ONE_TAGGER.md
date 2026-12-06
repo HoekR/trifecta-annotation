@@ -231,3 +231,24 @@ Rik's idea ("an artificial translation, for instance by DeepL"), docx route (Rik
   `full_key.json`, `source == "gold_final"` rows have `sid` 0–809 = the sentence index in `gold_final.tsv` = the
   index in the paper's `folds.json`, so the filter is direct. The English bronze has no such constraint for the
   English folds (no overlap with `gold_final` by construction).
+
+### All data together (6 Dec; Rik: "put them all together"; `scripts/build_joint_bio.py` → scratch `one_tagger/data/`)
+
+`joint.bio.tsv` (extended layout, `-` where a source never annotated a column) + `sentences.jsonl` line for line
+(source, lang, tier, `gold_index` for en_gold and for nl_deepl translated from gold_final, `doc` for nl_gold) +
+`summary.md`. 4,638 sentences:
+
+| column | en_gold | en_bronze | nl_gold | nl_deepl |
+|---|---|---|---|---|
+| FOOD_ENTITY | 3,365 | 748 | 1,030 | 3,843 |
+| FOOD_ATTRIBUTES | 1,392 | 125 | 685 | 1,443 |
+| DESCRIPTOR | 1,615 | 148 | 309 | 1,596 |
+| COOKING_CREATION | 2,092 | 125 | 1,149 | 2,148 |
+| PRESERVING | 1,552 | 188 | 129 | 1,685 |
+| CURE | 4,176 | 42 | 562 | 4,121 |
+| INGREDIENTS | – | 95 | 861 | 68 |
+| INGESTION | – | 22 | 144 | 21 |
+| sentences | 810 | 1,410 | 199 | 2,219 |
+
+DeepL roughly doubles the Dutch for the paper's six columns; INGREDIENTS and INGESTION stay almost Dutch-gold-only.
+Not yet in: projections from the Buchan and Cheyne alignments.
