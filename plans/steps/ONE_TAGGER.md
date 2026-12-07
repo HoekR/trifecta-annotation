@@ -411,3 +411,31 @@ Cheyne 0.33.
 - CURE drops with DeepL: in the 18th-c. Stedman Dutch the tagger fires CURE on officers' names/titles in sick lists
   (89 hist-only pairs), a register habit shared with the English tagger; the 0.93 overstates.
 - Next: more Dutch PRESERVING training data (Preservare examples, see memory) is the lever, not spelling.
+
+#### Preservare as Dutch PRESERVING silver: titles only (7 Dec)
+
+`scripts/preservare_silver.py` → scratch `one_tagger/data_silver/preservare.*`; source `nl_preservare` in
+`tagger_joint.py` (weight 0.5, only the PRESERVING layer annotated, other layers `-`).
+- Preservare labels practices **per recipe**: 1,380 of 3,332 recipes carry a preserving signal (85 by a human
+  practice tag, the rest by preservare's technique labels). Only **92 titles** hold a preserving verb, and the first
+  all-sentence version found 381 sentences, ~180 of them *droogen* as a plain cooking step.
+- Rik (7 Dec): this is multi-level content. The title governs ("Abricosen hoe men die Confyten zal"), the body
+  instantiates ("kookt ze in suiker"), without the verb. A sentence tagger cannot see the title, so body steps are
+  left out rather than given an inherited label (that would teach it preserving in plain cooking steps). Only titles,
+  read by their fixed patterns (`X , hoe men die V zal`, `GEDROOGDE X`, `V van X en Y`). Rules only; a
+  tagger-filled version would leak Dutch gold into CV.
+- **The title is the judge, not preservare's automatic labels:** a preserving verb in the title is preserving by the
+  human practice tags in 57/59 (the 2 others borderline); recall 57/85. A sample of 15 "salting"-only recipes held
+  1–2 preserving ones (salt as an ingredient). So no pre-filter on those labels: all 3,332 titles → 115 with a
+  preserving verb → **98 read by pattern, 110 PR_LU, 111 PR_Food_Patient**.
+- **Rik's claim: gold truth is limited in its reach.** Sentence-level gold can only record frames that are evoked
+  locally. Here the recipe-level evidence (1,380 recipes) against what a sentence unit can hold (92 titles) shows
+  how much falls outside it, and every score on that gold inherits the same horizon. But most of the 1,380 are
+  automatic technique labels (salting 962, noisy: *zout* as an ingredient), so 92/1,380 is mostly noise. **Clean
+  count, on the 85 human-labelled preserving recipes:** verb in the title 57, in the body 34, **nowhere 15 (18%)**;
+  the body lacks the verb in 51/85. So 18% of recipes are preserving without any local cue, and most body steps
+  are preserving only by position: both out of reach for sentence-level gold.
+- Run queued: `xlmr_dapt__joint_preservare` = the adapted joint run + `nl_preservare` (log
+  `logs/tagger_preservare.log`). Compare Dutch PRESERVING with `xlmr_dapt__joint` (exact 0.20).
+- Later: a two-level tagger (title + sentence as input, inherited-vs-stated flag on the label, scored per recipe);
+  first check how the Dutch gold annotators labelled body steps under a preserving title.

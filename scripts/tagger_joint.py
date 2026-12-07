@@ -42,7 +42,9 @@ LAYERS = [("FOOD_ENTITY", 0), ("FOOD_ATTRIBUTES", 0), ("DESCRIPTOR", 0), ("COOKI
           ("CURE", 0), ("CURE", 1), ("INGREDIENTS", 0), ("INGESTION", 0)]
 PAPER_LAYERS = 7  # the first seven are the paper's conll layout
 LAYER_NAMES = [c if lv == 0 else f"{c}__L{lv}" for c, lv in LAYERS]
-SOURCES = ("en_gold", "en_bronze", "nl_gold", "nl_deepl")
+SOURCES = ("en_gold", "en_bronze", "nl_gold", "nl_deepl", "nl_preservare")
+# extra sources outside joint.bio.tsv: name -> (bio.tsv, jsonl) under one_tagger/ (scripts/preservare_silver.py)
+EXTRA = {"nl_preservare": ("data_silver/preservare.bio.tsv", "data_silver/preservare.jsonl")}
 K = 5
 
 
@@ -50,10 +52,10 @@ def log(msg: str) -> None:
     print(f"{time.strftime('%a %H:%M:%S')} {msg}", flush=True)
 
 
-def load(data: Path) -> tuple[list[list[list[str]]], list[dict], Counter]:
+def load(tsv: Path, jsonl: Path) -> tuple[list[list[list[str]]], list[dict], Counter]:
     """joint.bio.tsv -> sentences in the tagger's layout (token + one tag per LAYERS entry) + metadata."""
-    meta = [json.loads(x) for x in (data / "sentences.jsonl").read_text().splitlines()]
-    lines = (data / "joint.bio.tsv").read_text(encoding="utf-8").split("\n")
+    meta = [json.loads(x) for x in jsonl.read_text().splitlines()]
+    lines = tsv.read_text(encoding="utf-8").split("\n")
     cols = lines[0].split("\t")[1:]
     ci = [cols.index(c) for c, _ in LAYERS]
     keep = {(c, lv) for c, lv in LAYERS}
@@ -168,7 +170,10 @@ def main() -> None:
     root = Path(resolve("one_tagger"))
     if args.model.startswith("dapt:"):  # an adapted model from scripts/dapt_xlmr.py, by run name
         args.model = str(root / "dapt" / args.model[5:] / "final")
-    sents, meta, dropped = load(root / "data")
+    sents, meta, dropped = load(root / "data" / "joint.bio.tsv", root / "data" / "sentences.jsonl")
+    for src in sorted(sources & set(EXTRA)):  # appended after the joint data: indices of the rest stay the same
+        s2, m2, _ = load(root / EXTRA[src][0], root / EXTRA[src][1])
+        sents, meta = sents + s2, meta + m2
     paper_dir = Path(resolve("paper_folds_en"))
     paper = json.loads((paper_dir / "folds.json").read_text())
     if isinstance(paper["splits"], str):
