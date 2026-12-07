@@ -72,6 +72,7 @@ class TrainConfig:
     max_length: int = 512
     seed: int = 42
     dropout: float = 0.1
+    device: str | None = None  # None: mps > cuda > cpu; "cpu" for a dry run while another job holds the GPU
 
 
 class MultiLayerTagger(nn.Module):
@@ -103,7 +104,9 @@ def _length_batches(lengths: Sequence[int], size: int) -> list[list[int]]:
     return [order[k:k + size] for k in range(0, len(order), size)]
 
 
-def _device() -> torch.device:
+def _device(name: str | None = None) -> torch.device:
+    if name:
+        return torch.device(name)
     return torch.device("mps" if torch.backends.mps.is_available() else
                         "cuda" if torch.cuda.is_available() else "cpu")
 
@@ -114,7 +117,7 @@ class Tagger:
         self.tok = AutoTokenizer.from_pretrained(cfg.model_name, add_prefix_space=True) \
             if "roberta" in cfg.model_name.lower() else AutoTokenizer.from_pretrained(cfg.model_name)
         self.layer_labels = layer_labels
-        self.dev = _device()
+        self.dev = _device(cfg.device)
         self.model: MultiLayerTagger | None = None
 
     # -- data
@@ -156,7 +159,9 @@ class Tagger:
         return enc, labels, first
 
     # -- train / predict
-    def fit(self, train: Sequence[Sentence], dev: Sequence[Sentence], log=print) -> dict:
+    def fit(self, train: Sequence[Sentence], dev: Sequence[Sentence], log=print,
+            weights: Sequence[float] | None = None) -> dict:
+        """weights: one loss weight per training sentence (bronze < 1); None = all 1."""
         cfg = self.cfg
         random.seed(cfg.seed)
         torch.manual_seed(cfg.seed)
@@ -169,7 +174,8 @@ class Tagger:
                                 weight_decay=0.01)
         steps = math.ceil(len(train) / cfg.batch_size) * cfg.epochs
         sched = get_linear_schedule_with_warmup(opt, int(cfg.warmup * steps), steps)
-        lossf = nn.CrossEntropyLoss(ignore_index=-100)
+        lossf = nn.CrossEntropyLoss(ignore_index=-100, reduction="none")
+        w_all = torch.tensor(list(weights) if weights is not None else [1.0] * len(train))
         best, best_state, bad, hist = -1.0, None, 0, []
         batches = _length_batches([len(s) for s in train], cfg.batch_size)
         for ep in range(1, cfg.epochs + 1):
@@ -180,8 +186,17 @@ class Tagger:
                 batch = [train[i] for i in ix]
                 enc, labels, _ = self._encode(batch, True)
                 logits = self.model(enc["input_ids"].to(self.dev), enc["attention_mask"].to(self.dev))
-                loss = sum(lossf(lg.reshape(-1, lg.shape[-1]), labels[j].reshape(-1).to(self.dev))
-                           for j, lg in enumerate(logits))
+                # per-token loss weighted by its sentence's weight; mean over labelled tokens per layer (as before
+                # when all weights are 1)
+                w = w_all[ix].to(self.dev)[:, None].expand(labels.shape[1:]).reshape(-1)
+                loss = 0.0
+                for j, lg in enumerate(logits):
+                    lab = labels[j].reshape(-1).to(self.dev)
+                    n = (lab != -100).sum()
+                    if n:
+                        loss = loss + (lossf(lg.reshape(-1, lg.shape[-1]), lab) * w).sum() / n
+                if not torch.is_tensor(loss):  # no labelled token in any layer
+                    continue
                 opt.zero_grad()
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
@@ -244,3 +259,14 @@ class Tagger:
         torch.save(self.model.state_dict(), d / "tagger.pt")
         (d / "tagger.json").write_text(json.dumps(dict(config=asdict(self.cfg), n_layers=self.n_layers,
                                                        layer_labels=self.layer_labels), indent=1))
+
+    @classmethod
+    def load(cls, d: Path, device: str | None = None) -> "Tagger":
+        """A tagger saved with save(); device overrides the saved one (e.g. "cpu" while the GPU is busy)."""
+        meta = json.loads((Path(d) / "tagger.json").read_text())
+        cfg = TrainConfig(**{**meta["config"], "device": device or meta["config"].get("device")})
+        tg = cls(cfg, meta["n_layers"], meta["layer_labels"])
+        tg.model = MultiLayerTagger(cfg.model_name, tg.layer_labels, cfg.dropout)
+        tg.model.load_state_dict(torch.load(Path(d) / "tagger.pt", map_location="cpu"))
+        tg.model.to(tg.dev)
+        return tg

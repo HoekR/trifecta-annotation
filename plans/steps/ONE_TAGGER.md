@@ -253,7 +253,7 @@ Rik's idea ("an artificial translation, for instance by DeepL"), docx route (Rik
 DeepL roughly doubles the Dutch for the paper's six columns; INGREDIENTS and INGESTION stay almost Dutch-gold-only.
 Not yet in: projections from the Buchan and Cheyne alignments.
 
-## Step 2: continued pretraining of XLM-R base (6 Dec, running)
+## Step 2: continued pretraining of XLM-R base (6 Dec, done)
 
 Caveats discussed with Rik first (gain may be 1–3 points and hard to see on 199 Dutch sentences; Dutch ceiling may
 be the annotation; tokenizer stays modern; language balance; OCR quality; mild leakage; compute). Rik: "go ahead,
@@ -275,3 +275,100 @@ exclude the cascade gold sources".
 logits tensor would be ~8 GB per batch); checkpoints every 500 steps; held-out loss every 1,000.
 Speed test 1,535 tok/s → **≈ 8.6 h locally** (no Lyceum). Started Sun 6 Dec 11:16.
 **Held-out MLM loss before: Dutch 2.89, English 2.00.** Check: both must drop.
+
+**Result (finished 19:00, 7 h 45 min).** Held-out MLM loss (fixed masks, texts never trained on); e^loss = how many
+equally likely options per hidden word piece:
+
+| step | Dutch | English |
+|---|---|---|
+| before | 2.887 (≈ 18) | 2.004 (≈ 7.4) |
+| 1,000 | 2.496 | 1.991 |
+| 2,000 | 2.385 | 1.948 |
+| 3,000 | 2.324 | 1.927 |
+| 4,000 | 2.261 | 1.903 |
+| 5,000 | 2.236 | 1.882 |
+| 5,771 (end) | **2.228 (≈ 9.3)** | **1.874 (≈ 6.5)** |
+
+Both dropped: Dutch by 0.66 (options halved), English by 0.13 (no forgetting of English; a small gain). The curve
+flattens after step 4,000: a second epoch would add little. Incident: at step 2,000 the run slowed to a third
+(553 tok/s, swap nearly full); killed and resumed from the step-2,000 checkpoint at 14:25, speed back (up to
+~1,980 tok/s). Model: scratch `one_tagger/dapt/xlmr_base/final` (`--model dapt:xlmr_base` in the tagger scripts).
+
+## Step 3: the tagger on the adapted model (6–7 Dec, first five cells done)
+
+`scripts/tagger_joint.py`: any mix of the four sources, scored on both languages per fold: English = the paper's
+folds (also through the paper's own recompose + evaluate_cv), Dutch = 5 contiguous blocks per document, one-sentence
+gap; bronze training only at loss weight 0.5 (`tagger.py` now takes a weight per sentence); leakage rule applied
+(nl_deepl rows from fold k's English test/dev left out: 231 in fold 1). Layers: the paper's seven + INGREDIENTS +
+INGESTION; other nested levels dropped (rare, mostly DeepL). Dry run on CPU: both scorers agree.
+`scripts/tagger_step3_queue.py` (log `logs/tagger_step3.log`) waits for the adapted model, then runs, cheap first:
+adapted EN-only (vs step 0's plain 0.781), adapted NL-only, plain NL-only, adapted joint, plain joint (~5 h each).
+
+**Result, first five cells (finished Mon 7 Dec 05:39).** Micro-F1, mean over 5 folds (± std). English = the paper's
+scorer on the paper's folds; Dutch = our layered scorer on the block folds (41 test sentences per fold: noisy).
+
+| model | trained on | English | Dutch |
+|---|---|---|---|
+| plain XLM-R base (step 0) | EN gold | 0.781 ± 0.009 | – |
+| adapted | EN gold | 0.784 ± 0.004 | 0.473 ± 0.018 (zero-shot) |
+| plain | NL gold | 0.342 (zero-shot) | 0.609 ± 0.029 |
+| adapted | NL gold | 0.378 (zero-shot) | 0.614 ± 0.034 |
+| plain | joint (EN gold + bronze, NL gold + DeepL) | 0.752 ± 0.020 | 0.619 ± 0.044 |
+| adapted | joint | 0.758 ± 0.007 | 0.619 ± 0.041 |
+
+- **Adaptation buys little in-language** (+0.3 English, +0.5 Dutch: inside the noise) and more **across
+  languages** (Dutch-trained, scored on English: 0.34 → 0.38, beyond the ±0.01 spread). The held-out loss drop did
+  not turn into tagging gains of the same size.
+- **Joint training costs English 2.5 points**, all in recall (0.81 → 0.75; precision unchanged). Suspect: the
+  English bronze (different annotators' habits, fewer spans). Untested: needs the gold-only ablation (gate 3).
+- **Joint training helps the rare Dutch frames** (adapted, NL-only → joint): PRESERVING 0.03 → 0.22, CURE 0.36 → 0.49,
+  INGESTION 0.08 → 0.34; costs COOKING_CREATION 0.54 → 0.50. Overall Dutch flat (0.61 → 0.62).
+- An English-only model already gets 0.47 on Dutch zero-shot; FOOD_ENTITY transfers almost fully (0.80 vs 0.81).
+
+Next cells: joint without en_bronze; EN gold + NL gold only (no translations); then the outside test on the cascade
+gold (step 4, yardstick 1) with `--final`.
+
+### Rare Dutch frames and Dutch idiom (taaleigen) (7 Dec; Rik: "up to what point the rare frame reflects dutch taaleigen"; `scripts/taaleigen.py`)
+
+**1. Spelling vs vocabulary/idiom** (`taaleigen.py spelling` → scratch `one_tagger/taaleigen/spelling.md`). Gold spans of
+the rare frames split by whether all their words occur in the DeepL Dutch as is, only after spelling modernisation
+(rules: y→ij, ae→aa, dt→d, -sch→-s, gt→cht, open-syllable double vowels, z-→s-, c→k, …), or not at all. Recall,
+adapted model, Dutch gold only → all four sources:
+
+| frame | in DeepL | spelling only | vocabulary/idiom |
+|---|---|---|---|
+| PRESERVING | 0.00 → 0.16 (50) | 0.07 → 0.15 (27) | 0.00 → 0.12 (52) |
+| CURE | 0.44 → 0.53 (302) | 0.24 → 0.36 (42) | 0.23 → **0.44** (218) |
+| INGESTION | 0.06 → 0.23 (82) | 0.00 → 0.12 (16) | 0.02 → 0.09 (46) |
+
+- Spelling explains little (85 of 835 spans); the residual is the bigger class.
+- CURE: the translations help most where the words are *not* in them (structure transfers: who is treated, with what,
+  against what). PRESERVING and INGESTION stay largely unsolved in every class.
+- The residual is three things: archaic grammar the rules do not reach (*latet rusten*, *doetse in*, *roertse*,
+  *hangen 't in*, *goet ende sterck*: clitics, *ende*), period materia medica (*Cubeben*, *Macis*, *Spicanardi*,
+  *Bevergeil*), and idiom proper (*kregen* / *geschonken* for eating/drinking, *rijsttafelen*, *De Loop*). Only the last
+  two are taaleigen in the strict sense; the first is period grammar.
+
+**2. Parallel texts** (`taaleigen.py select | read-deepl | tag | compare` → scratch `one_tagger/taaleigen/parallel/`):
+798 aligned pairs (score ≥ 0.7; English side has a cooking/preserving/cure span by the MacBERTh tagger): Stedman 363,
+Buchan 196, Cheyne 239. Each pair tagged four ways by one adapted joint model (trained on everything, `--final`):
+English; the 18th-c. Dutch; the same with modernised spelling; DeepL's modern Dutch of the English (Rik translates
+`pairs_en.docx`, 226k characters). Per frame: of the pairs whose English has it, the share whose Dutch version has it.
+Historical vs modernised = spelling; modernised vs DeepL = vocabulary + idiom, confounded with the 18th-c.
+translator's freedom (shown per alignment-score band).
+
+### Exact vs lenient counting (7 Dec; Rik: "maak ook een milde telling met gedeeltelijke overlap"; `scripts/tagger_lenient.py`)
+
+Pooled over 5 folds, F1. exact = same words + same label (the paper's convention, all numbers above); overlap = same
+label, a word in common; overlap, frame = a word in common, any label of the same layer.
+
+| model, trained on | English exact / overlap / frame | Dutch exact / overlap / frame |
+|---|---|---|
+| adapted, EN gold | 0.78 / 0.86 / 0.88 | 0.47 / 0.55 / 0.59 (zero-shot) |
+| adapted, NL gold | 0.38 / 0.46 / 0.52 (zero-shot) | 0.61 / 0.70 / 0.78 |
+| adapted, joint | 0.75 / 0.83 / 0.85 | 0.62 / 0.70 / 0.75 |
+
+- Boundaries cost ~8 points everywhere; with the role label freed as well, Dutch gains another 5–8 (it finds the frame,
+  names the role wrongly more often than English does).
+- Rare frames barely move (adapted joint, Dutch: PRESERVING 0.20 / 0.24 / 0.26, INGESTION 0.26 / 0.29 / 0.29):
+  there the errors are real misses, not boundary or role quibbles. CURE does move (0.49 / 0.63 / 0.72).
