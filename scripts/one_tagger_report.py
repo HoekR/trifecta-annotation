@@ -296,6 +296,23 @@ diarrhoea.</li></ul>""")
         add("""<p class=note>Share of aligned pairs whose English side has the frame (tagger) in which the Dutch version
 has it too. 18th-c. vs modernised = the spelling effect; modernised vs DeepL = vocabulary and idiom, together with
 the 18th-c. translator's freedom (hence the closest pairs separately).</p>""")
+        add("""<ul><li>Modernising the spelling does not help (it slightly hurts): the adapted model reads old spelling.</li>
+<li>Cure carries over almost fully; preserving is lost in about two thirds of the pairs. Those pairs mix three causes:
+the English tagger's own false alarms (<i>dried</i> shirt, <i>dried</i> forest), the translator changing the content
+(<i>preserved hogs</i> → <i>levende Varkens</i> ‘live pigs’; <i>fermented liquors</i> → <i>zwaar bier en andere sterke
+dranken</i> ‘heavy beer and other strong drinks’), and real misses on Dutch preserving words (<i>ingelegde Gember</i>
+‘preserved ginger’, <i>uitgegist</i> ‘fermented’).</li>""" + ("""
+<li><b>DeepL, modern Dutch:</b> preserving 0.34 → 0.43 and eating/drinking 0.54 → 0.67, so part of the loss is
+18th-century idiom and translator freedom (DeepL renders <i>preserved vegetables</i> as <i>ingemaakte groenten</i>,
+<i>fermented</i> as <i>gefermenteerd</i>). But even literal modern Dutch keeps preserving in under half the pairs, and
+not at all better for Buchan (0.21) or Cheyne (0.33): the tagger is also weak on Dutch preserving as such.</li>
+<li>Cure goes the other way (0.93 → 0.71). The 18th-century Dutch fires cure on officers' names and titles in Stedman's
+sick lists (<i>Majoor RUGHCOP</i>, <i>Vaandrig KOENE</i>), where the English tagger marks the patient; DeepL's plainer
+sentences trigger that less. The 0.93 is partly the same register habit in both languages, not proof of
+understanding.</li>""" if "nl_deepl" in vers else """
+<li><b>Pending:</b> the DeepL version. If DeepL's modern Dutch also keeps preserving in only about a third of the
+pairs, the tagger is weak on Dutch preserving in general; if it keeps far more, the 18th-century language is the
+cause.</li>""") + "</ul>")
     else:
         add("""<div class=pending><b>Running: the parallel-text test.</b> 798 aligned sentence pairs (Stedman's
 <i>Surinam</i>, Buchan's <i>Domestic Medicine</i>, Cheyne's <i>Essay of Health and Long Life</i>, each with its

@@ -325,8 +325,21 @@ scorer on the paper's folds; Dutch = our layered scorer on the block folds (41 t
   INGESTION 0.08 → 0.34; costs COOKING_CREATION 0.54 → 0.50. Overall Dutch flat (0.61 → 0.62).
 - An English-only model already gets 0.47 on Dutch zero-shot; FOOD_ENTITY transfers almost fully (0.80 vs 0.81).
 
-Next cells: joint without en_bronze; EN gold + NL gold only (no translations); then the outside test on the cascade
-gold (step 4, yardstick 1) with `--final`.
+Next cells: joint without en_bronze (running 7 Dec, fold 4/5); EN gold + NL gold only (no translations); then the
+outside test on the cascade gold (step 4, yardstick 1) with `--final`.
+
+### Step 3b: English-bronze ablation (7 Dec, in progress)
+
+`xlmr_dapt__joint_nobronze_en` — sources `en_gold`, `nl_gold`, `nl_deepl` only (`scripts/tagger_joint.py`). Folds
+1–3 (of 5): English exact micro-F1 **0.785 / 0.785 / 0.780** vs full joint **0.758** — dropping the English bronze
+recovers most of the English-only score; Dutch block folds **0.61 / 0.58 / 0.64** (flat vs joint **0.619**). If fold
+4–5 match, the −2.5 pt English joint penalty is the bronze false-O teaching, not Dutch.
+
+**Parallel DeepL (pending re-tag):** `pairs.jsonl` has DeepL for all 798 pairs; `tags.json` was built before import.
+After the GPU is free: `taaleigen.py tag --model …/xlmr_dapt__joint_final` then `compare`.
+
+**Step 4 script:** `scripts/bio_to_cascade.py` — tagger on `gold_eval_inputs` → JSONL → `run_eval` (`--eval`).
+Default model: scratch `one_tagger/models/joint/xlmr_dapt__joint_final`.
 
 ### Rare Dutch frames and Dutch idiom (taaleigen) (7 Dec; Rik: "up to what point the rare frame reflects dutch taaleigen"; `scripts/taaleigen.py`)
 
@@ -372,3 +385,29 @@ label, a word in common; overlap, frame = a word in common, any label of the sam
   names the role wrongly more often than English does).
 - Rare frames barely move (adapted joint, Dutch: PRESERVING 0.20 / 0.24 / 0.26, INGESTION 0.26 / 0.29 / 0.29):
   there the errors are real misses, not boundary or role quibbles. CURE does move (0.49 / 0.63 / 0.72).
+
+**Parallel result, without the DeepL version yet (7 Dec 10:41).** One adapted joint model (`--final`, all data) on
+798 pairs. Of the pairs whose English has the frame, share whose Dutch version has it too (18th-c. Dutch /
+modernised spelling): FOOD_ENTITY 0.85 / 0.83, COOKING_CREATION 0.64 / 0.62, **PRESERVING 0.34 / 0.34**, CURE 0.93 /
+0.91, INGESTION 0.54 / 0.49. Closest pairs (score ≥ 0.80) alike (PRESERVING 0.39).
+- Modernising spelling does not help (slightly hurts): the adapted model reads old spelling; spelling is not the issue.
+- CURE carries over almost fully; PRESERVING is lost in two thirds of pairs. A look at those (score ≥ 0.75) shows
+  three causes mixed: the English tagger's own false alarms (*dried* shirt, *dried* forest: not food preserving); the
+  translator dropping or changing content (*preserved hogs* → *levende Varkens* 'live pigs'; *fermented liquors* →
+  *zwaar bier en andere sterke dranken* 'heavy beer and other strong drinks'); and real Dutch misses
+  (*ingelegde Gember* 'preserved ginger', *uitgegist* 'fermented').
+- The DeepL version (Rik translates `pairs_en.docx`) separates the tagger's general Dutch weakness from period
+  idiom: if DeepL's modern Dutch also keeps PRESERVING in only ~⅓ of pairs, it is the tagger; if it keeps far more,
+  it is the 18th-c. language.
+
+#### DeepL condition (7 Dec, Rik's translation of `pairs_en.docx`, stored as `parallel/pairs_nl_deepl.docx`)
+
+Carried-over share, 18th-c. / modernised / DeepL: PRESERVING 0.34 / 0.34 / 0.43, INGESTION 0.54 / 0.49 / 0.67,
+CURE 0.93 / 0.91 / 0.71, FOOD_ENTITY 0.85 / 0.83 / 0.81. Per book PRESERVING DeepL: Stedman 0.62, Buchan 0.21,
+Cheyne 0.33.
+- Reading: period idiom and translator freedom explain part of the preserving/ingestion loss (DeepL: *ingemaakte
+  groenten*, *gefermenteerd*, *gegeten*), but literal modern Dutch still keeps preserving in < 50% of pairs, and no
+  better for Buchan/Cheyne: the tagger is also weak on Dutch preserving as such (thin Dutch training data).
+- CURE drops with DeepL: in the 18th-c. Stedman Dutch the tagger fires CURE on officers' names/titles in sick lists
+  (89 hist-only pairs), a register habit shared with the English tagger; the 0.93 overstates.
+- Next: more Dutch PRESERVING training data (Preservare examples, see memory) is the lever, not spelling.
